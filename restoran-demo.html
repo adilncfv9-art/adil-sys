@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORECUP POS & QR — Canlı Restoran İdarəetmə Sistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #06080d; color: #f8fafc; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass { background: rgba(17, 21, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+        .receipt-paper {
+            background: #fdfdfd;
+            color: #111827;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Control Bar (Role Switcher) -->
+    <header class="sticky top-0 z-50 glass border-b border-white/10 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-zinc-300 flex items-center gap-1.5 transition">
+                    <i class="fas fa-arrow-left"></i> Vitrinə Qayıt
+                </a>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>RESTORAN & KAFE <span class="text-emerald-400">POS OS</span></span>
+                    </div>
+                    <div class="text-[11px] text-zinc-400 hidden sm:block">Orijinal Sistem Müəllifi: Adil (+994 55 944 71 61)</div>
+                </div>
+            </div>
+
+            <!-- Role Tabs -->
+            <div class="flex bg-black/60 p-1 rounded-xl border border-white/10">
+                <button onclick="switchRole('guest')" id="role-guest" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-black transition">
+                    <i class="fas fa-qrcode mr-1"></i> Qonaq QR (Masa #4)
+                </button>
+                <button onclick="switchRole('pos')" id="role-pos" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
+                    <i class="fas fa-cash-register mr-1"></i> Kassa & Masalar
+                </button>
+                <button onclick="switchRole('admin')" id="role-admin" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
+                    <i class="fas fa-chart-line mr-1"></i> Anbar & Hesabat
+                </button>
+            </div>
+
+            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20restoran%20POS%20v%C9%99%20QR%20sisteminin%20demosuna%20baxd%C4%B1m%2C%20%C3%B6z%20obyektim%20%C3%BC%C3%A7%C3%BCn%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
+               class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
+                <i class="fab fa-whatsapp text-sm"></i> Sifariş Et
+            </a>
+        </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-black font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Əməliyyat tamamlandı</span>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+
+        <!-- 1. GUEST QR MENU VIEW -->
+        <section id="view-guest" class="space-y-6">
+            <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-emerald-500/30">
+                <div>
+                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold mono">MASA #04 • QR SESSİYA AKTİVDİR</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Xoş gəlmisiniz! Sifarişinizi seçin</h1>
+                    <p class="text-xs text-zinc-400 mt-1">Seçdiyiniz məhsullar birbaşa mətbəx və bar printerinə yönləndirilir.</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="filterCat('all')" class="cat-btn bg-white text-black font-bold text-xs px-3 py-1.5 rounded-lg">Hamısı</button>
+                    <button onclick="filterCat('coffee')" class="cat-btn bg-white/10 text-zinc-300 font-semibold text-xs px-3 py-1.5 rounded-lg">Kofe & Bar</button>
+                    <button onclick="filterCat('food')" class="cat-btn bg-white/10 text-zinc-300 font-semibold text-xs px-3 py-1.5 rounded-lg">Mətbəx</button>
+                    <button onclick="filterCat('dessert')" class="cat-btn bg-white/10 text-zinc-300 font-semibold text-xs px-3 py-1.5 rounded-lg">Desert</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Menu Items Grid -->
+                <div id="menu-grid" class="lg:col-span-8 grid sm:grid-cols-2 gap-4"></div>
+
+                <!-- Live Table Cart -->
+                <div class="lg:col-span-4 glass rounded-2xl p-5 h-fit sticky top-24 border-white/15">
+                    <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
+                        <h2 class="font-bold text-base"><i class="fas fa-receipt text-emerald-400 mr-2"></i>Masa #04 Hesabı</h2>
+                        <span id="guest-count-badge" class="text-xs mono text-zinc-400">3 Qonaq</span>
+                    </div>
+                    <div id="cart-items" class="space-y-2.5 max-h-64 overflow-y-auto mb-4 text-sm"></div>
+                    <div class="border-t border-white/10 pt-3 space-y-2">
+                        <div class="flex justify-between text-base font-extrabold">
+                            <span>Cəmi Məbləğ:</span>
+                            <span class="text-emerald-400 mono"><span id="cart-total">0.00</span> ₼</span>
+                        </div>
+                        <button onclick="sendOrderToKitchen()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Sifarişi Mətbəxə Göndər
+                        </button>
+                        <button onclick="switchRole('pos')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 font-semibold text-xs transition">
+                            Kassa Ekranında Bax →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CASHIER / POS VIEW -->
+        <section id="view-pos" class="hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Tables Map -->
+                <div class="lg:col-span-7 glass rounded-2xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-extrabold text-lg">İnteraktiv Masa Xəritəsi</h2>
+                        <span class="text-xs mono text-emerald-400">● ESC/POS Printer: 192.168.1.94</span>
+                    </div>
+                    <div id="tables-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Active Table Checkout & Split -->
+                <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                        <div>
+                            <span class="text-xs text-zinc-400">Seçilmiş Masa</span>
+                            <h3 id="pos-table-title" class="text-xl font-extrabold text-emerald-400">Masa #04</h3>
+                        </div>
+                        <button onclick="openReceiptModal()" class="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-bold hover:bg-sky-500/30 transition">
+                            <i class="fas fa-print mr-1"></i> Termal Çek Çapı
+                        </button>
+                    </div>
+
+                    <div id="pos-order-list" class="space-y-2 text-sm max-h-52 overflow-y-auto"></div>
+
+                    <!-- Discount & Split Controls -->
+                    <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs text-zinc-400">Endirim (%):</label>
+                            <input type="number" id="discount-input" value="0" min="0" max="100" onchange="renderPOS()"
+                                   class="w-20 bg-zinc-900 border border-white/15 rounded-lg px-2.5 py-1 text-right text-xs font-bold mono">
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs text-zinc-400">Hesabı böl (nəfər):</label>
+                            <input type="number" id="split-input" value="1" min="1" max="12" onchange="renderPOS()"
+                                   class="w-20 bg-zinc-900 border border-white/15 rounded-lg px-2.5 py-1 text-right text-xs font-bold mono">
+                        </div>
+                        <div class="border-t border-white/10 pt-2 flex justify-between text-xs text-zinc-300">
+                            <span>Hər nəfərə düşən məbləğ:</span>
+                            <span class="font-bold text-amber-400 mono"><span id="per-person-total">0.00</span> ₼</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-lg font-extrabold pt-1">
+                        <span>Yekun Ödəniş:</span>
+                        <span class="text-emerald-400 mono"><span id="pos-final-total">0.00</span> ₼</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="closeTable('Nağd')" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm transition">
+                            <i class="fas fa-money-bill-wave mr-1"></i> Nağd Bağla
+                        </button>
+                        <button onclick="closeTable('Kart / Terminal')" class="py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-extrabold text-xs sm:text-sm transition">
+                            <i class="fas fa-credit-card mr-1"></i> Kartla Bağla
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ADMIN & STOCK VIEW -->
+        <section id="view-admin" class="hidden space-y-6">
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="glass rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">Günlük Ümumi Kassa</div>
+                    <div id="admin-revenue" class="text-2xl font-extrabold text-white mono mt-1">1,420.50 ₼</div>
+                    <div class="text-xs text-emerald-400 mt-1">Canlı yenilənir</div>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">Xalis Mənfəət (Maya çıxıldıqdan sonra)</div>
+                    <div id="admin-profit" class="text-2xl font-extrabold text-emerald-400 mono mt-1">984.20 ₼</div>
+                    <div class="text-xs text-zinc-400 mt-1">Orta marja: 69%</div>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">WhatsApp Gün Sonu Botu</div>
+                    <div class="text-lg font-extrabold text-sky-400 mt-1">23:59 Avto-Göndəriş</div>
+                    <button onclick="showToast('Gün sonu hesabatı rəhbərin WhatsApp nömrəsinə göndərildi!')" class="mt-2 text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-lg font-bold">
+                        İndi Test Hesabatı Göndər
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5">
+                <h3 class="font-extrabold text-lg mb-4">Canlı Anbar Qalığı (Hər satışda avtomatik azalır)</h3>
+                <div id="stock-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ESC/POS THERMAL RECEIPT MODAL -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="receipt-paper w-full max-w-xs p-5 rounded-md text-xs">
+            <div class="text-center border-b border-dashed border-gray-400 pb-3 mb-3">
+                <div class="font-bold text-base">MORECUP BAKU</div>
+                <div>Bakı şəh., Mərkəz Filialı</div>
+                <div class="text-[10px] text-gray-600 mt-1">ESC/POS Termal Çek • 80mm</div>
+            </div>
+            <div id="receipt-body" class="space-y-1.5 border-b border-dashed border-gray-400 pb-3 mb-3"></div>
+            <div id="receipt-footer" class="font-bold space-y-1"></div>
+            <div class="text-center text-[10px] text-gray-500 mt-4">Təşəkkür edirik! Yenə gözləyirik.</div>
+            <button onclick="closeReceiptModal()" class="mt-4 w-full py-2 bg-gray-900 text-white font-bold rounded">Bağla</button>
+        </div>
+    </div>
+
+    <script>
+        const menuData = [
+            { id: 1, name: "Spanish Latte (12 oz)", cat: "coffee", price: 6.50, desc: "İkiqat espresso, qatılaşdırılmış süd, məxməri köpük", stockKey: "coffee", use: 0.018 },
+            { id: 2, name: "Flat White (8 oz)", cat: "coffee", price: 5.50, desc: "100% Arabica double shot, mikro-köpüklü süd", stockKey: "coffee", use: 0.018 },
+            { id: 3, name: "Raf Vanil / Balqabaq", cat: "coffee", price: 7.00, desc: "Ev üsulu xüsusi sirop və qaymaqlı espresso", stockKey: "milk", use: 0.2 },
+            { id: 4, name: "Club Sandwich & Fri", cat: "food", price: 11.50, desc: "Toyuq filesi, xırtıldayan tost, xüsusi sous", stockKey: "chicken", use: 0.25 },
+            { id: 5, name: "Sezar Salatı (Toyuqlu)", cat: "food", price: 10.00, desc: "Aysberq, parmezan, suxari, orijinal Sezar sousu", stockKey: "chicken", use: 0.20 },
+            { id: 6, name: "San Sebastian Cheesecake", cat: "dessert", price: 8.50, desc: "İsti Belçika şokoladı sousu ilə", stockKey: "dessert", use: 1 }
+        ];
+
+        let tables = [
+            { id: 1, name: "Masa #01", status: "occupied", guests: 2, items: [{ name: "Flat White (8 oz)", price: 5.50, qty: 2 }] },
+            { id: 2, name: "Masa #02", status: "free", guests: 0, items: [] },
+            { id: 3, name: "Masa #03", status: "occupied", guests: 4, items: [{ name: "Club Sandwich & Fri", price: 11.50, qty: 2 }, { name: "Spanish Latte (12 oz)", price: 6.50, qty: 2 }] },
+            { id: 4, name: "Masa #04", status: "occupied", guests: 3, items: [{ name: "Spanish Latte (12 oz)", price: 6.50, qty: 1 }, { name: "San Sebastian Cheesecake", price: 8.50, qty: 1 }] },
+            { id: 5, name: "Masa #05", status: "free", guests: 0, items: [] },
+            { id: 6, name: "VIP Kabinet", status: "occupied", guests: 5, items: [{ name: "Sezar Salatı (Toyuqlu)", price: 10.00, qty: 3 }] }
+        ];
+
+        let stock = {
+            coffee: { name: "Espresso Dənəsi (Arabica)", qty: 14.50, unit: "kq", min: 3.0 },
+            milk: { name: "Barista Süd 3.2%", qty: 18.00, unit: "L", min: 5.0 },
+            chicken: { name: "Toyuq Filesi (Təzə)", qty: 9.40, unit: "kq", min: 2.5 },
+            dessert: { name: "San Sebastian Tort (Porsiya)", qty: 12, unit: "ədəd", min: 4 }
+        };
+
+        let selectedTableId = 4;
+        let dailyRevenue = 1420.50;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.classList.remove('hidden');
+            t.classList.add('flex');
+            setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+        }
+
+        function switchRole(role) {
+            ['guest', 'pos', 'admin'].forEach(r => {
+                document.getElementById('view-' + r).classList.add('hidden');
+                const btn = document.getElementById('role-' + r);
+                btn.classList.remove('bg-emerald-500', 'text-black', 'font-bold');
+                btn.classList.add('text-zinc-400', 'font-semibold');
+            });
+            document.getElementById('view-' + role).classList.remove('hidden');
+            const active = document.getElementById('role-' + role);
+            active.classList.remove('text-zinc-400', 'font-semibold');
+            active.classList.add('bg-emerald-500', 'text-black', 'font-bold');
+
+            if (role === 'guest') renderCart();
+            if (role === 'pos') renderPOS();
+            if (role === 'admin') renderAdmin();
+        }
+
+        function renderMenu(cat = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = cat === 'all' ? menuData : menuData.filter(m => m.cat === cat);
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between hover:border-emerald-500/40 transition">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-bold text-base">${item.name}</h3>
+                            <span class="font-extrabold text-emerald-400 mono text-sm">${item.price.toFixed(2)} ₼</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <button onclick="addToTable4(${item.id})" class="mt-4 w-full py-2 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black font-bold text-xs transition">
+                        + Masaya Əlavə Et
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterCat(cat) {
+            renderMenu(cat);
+        }
+
+        function addToTable4(id) {
+            const product = menuData.find(m => m.id === id);
+            const t4 = tables.find(t => t.id === 4);
+            t4.status = "occupied";
+            const existing = t4.items.find(i => i.name === product.name);
+            if (existing) existing.qty += 1;
+            else t4.items.push({ name: product.name, price: product.price, qty: 1 });
+
+            // Deduct stock automatically
+            if (stock[product.stockKey]) {
+                stock[product.stockKey].qty = Math.max(0, +(stock[product.stockKey].qty - product.use).toFixed(2));
+            }
+            renderCart();
+            showToast(`${product.name} Masa #04 hesabına əlavə edildi!`);
+        }
+
+        function renderCart() {
+            const t4 = tables.find(t => t.id === 4);
+            const container = document.getElementById('cart-items');
+            if (!t4.items.length) {
+                container.innerHTML = `<div class="text-zinc-500 text-xs text-center py-6">Səbət boşdur. Menyudan seçin.</div>`;
+                document.getElementById('cart-total').innerText = "0.00";
+                return;
+            }
+            let total = 0;
+            container.innerHTML = t4.items.map(i => {
+                total += i.price * i.qty;
+                return `
+                    <div class="flex justify-between items-center bg-white/[0.03] p-2.5 rounded-xl">
+                        <div>
+                            <div class="font-semibold text-xs">${i.name}</div>
+                            <div class="text-[11px] text-zinc-400 mono">${i.qty} x ${i.price.toFixed(2)} ₼</div>
+                        </div>
+                        <span class="font-bold mono text-xs text-emerald-400">${(i.price * i.qty).toFixed(2)} ₼</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cart-total').innerText = total.toFixed(2);
+        }
+
+        function sendOrderToKitchen() {
+            showToast("Sifariş Mətbəx və Bar printerinə (ESC/POS) göndərildi!");
+        }
+
+        function renderPOS() {
+            const grid = document.getElementById('tables-grid');
+            grid.innerHTML = tables.map(t => {
+                const sum = t.items.reduce((acc, i) => acc + i.price * i.qty, 0);
+                const isSelected = t.id === selectedTableId;
+                return `
+                    <div onclick="selectTable(${t.id})" class="cursor-pointer p-4 rounded-2xl border transition ${isSelected ? 'border-emerald-400 bg-emerald-500/15' : t.status === 'occupied' ? 'border-amber-500/30 bg-amber-500/5' : 'border-white/10 bg-white/[0.02]'}">
+                        <div class="flex justify-between items-center">
+                            <span class="font-extrabold text-sm">${t.name}</span>
+                            <span class="w-2 h-2 rounded-full ${t.status === 'occupied' ? 'bg-amber-400' : 'bg-zinc-600'}"></span>
+                        </div>
+                        <div class="text-lg font-extrabold mono mt-2 ${sum > 0 ? 'text-white' : 'text-zinc-500'}">${sum.toFixed(2)} ₼</div>
+                        <div class="text-[11px] text-zinc-400 mt-1">${t.status === 'occupied' ? t.guests + ' Qonaq' : 'Boş masa'}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const activeTable = tables.find(t => t.id === selectedTableId);
+            document.getElementById('pos-table-title').innerText = activeTable.name;
+            const list = document.getElementById('pos-order-list');
+            let rawSum = 0;
+
+            if (!activeTable.items.length) {
+                list.innerHTML = `<div class="text-zinc-500 text-xs py-4 text-center">Bu masada aktiv sifariş yoxdur.</div>`;
+            } else {
+                list.innerHTML = activeTable.items.map(i => {
+                    rawSum += i.price * i.qty;
+                    return `
+                        <div class="flex justify-between items-center p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-xs">${i.qty}x ${i.name}</span>
+                            <span class="mono text-xs font-bold">${(i.price * i.qty).toFixed(2)} ₼</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const disc = parseFloat(document.getElementById('discount-input').value) || 0;
+            const split = Math.max(1, parseInt(document.getElementById('split-input').value) || 1);
+            const finalSum = rawSum * (1 - disc / 100);
+            document.getElementById('pos-final-total').innerText = finalSum.toFixed(2);
+            document.getElementById('per-person-total').innerText = (finalSum / split).toFixed(2);
+        }
+
+        function selectTable(id) {
+            selectedTableId = id;
+            renderPOS();
+        }
+
+        function closeTable(method) {
+            const t = tables.find(tb => tb.id === selectedTableId);
+            const total = parseFloat(document.getElementById('pos-final-total').innerText);
+            if (total <= 0) {
+                showToast("Masa artıq boşdur!");
+                return;
+            }
+            dailyRevenue += total;
+            t.items = [];
+            t.status = "free";
+            t.guests = 0;
+            renderPOS();
+            renderCart();
+            showToast(`${t.name} (${total.toFixed(2)} ₼ - ${method}) bağlandı və QR sessiya sıfırlandı!`);
+        }
+
+        function openReceiptModal() {
+            const t = tables.find(tb => tb.id === selectedTableId);
+            const body = document.getElementById('receipt-body');
+            if (!t.items.length) {
+                body.innerHTML = `<div>Boş çek</div>`;
+            } else {
+                body.innerHTML = t.items.map(i => `
+                    <div class="flex justify-between">
+                        <span>${i.qty}x ${i.name}</span>
+                        <span>${(i.price * i.qty).toFixed(2)}</span>
+                    </div>
+                `).join('');
+            }
+            const finalSum = document.getElementById('pos-final-total').innerText;
+            document.getElementById('receipt-footer').innerHTML = `
+                <div class="flex justify-between text-sm"><span>CƏMİ (AZN):</span><span>${finalSum} ₼</span></div>
+                <div class="text-[10px] font-normal text-gray-600">Masa: ${t.name} | Kassir: Admin</div>
+            `;
+            const m = document.getElementById('receipt-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeReceiptModal() {
+            const m = document.getElementById('receipt-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderAdmin() {
+            document.getElementById('admin-revenue').innerText = dailyRevenue.toFixed(2) + " ₼";
+            document.getElementById('admin-profit').innerText = (dailyRevenue * 0.69).toFixed(2) + " ₼";
+            const sList = document.getElementById('stock-list');
+            sList.innerHTML = Object.values(stock).map(s => {
+                const low = s.qty <= s.min;
+                return `
+                    <div class="flex justify-between items-center p-3.5 rounded-xl border ${low ? 'border-rose-500/40 bg-rose-500/10' : 'border-white/10 bg-white/[0.02]'}">
+                        <div>
+                            <div class="font-bold text-sm">${s.name}</div>
+                            <div class="text-xs text-zinc-400">Kritik limit: ${s.min} ${s.unit}</div>
+                        </div>
+                        <div class="mono font-extrabold text-sm ${low ? 'text-rose-400' : 'text-emerald-400'}">
+                            ${s.qty} ${s.unit}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        renderMenu();
+        renderCart();
+    </script>
+</body>
+</html>
