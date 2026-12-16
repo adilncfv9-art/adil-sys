@@ -225,7 +225,7 @@
                 <div>
                     <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold mono" id="guest-table-badge">MASA #04 • QR SESSİYA AKTİVDİR</span>
                     <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Xoş gəlmisiniz! Sifarişinizi seçin</h1>
-                    <p class="text-xs text-zinc-400 mt-1">Masaları seçin və şəkillərlə təqdim olunan bütün menyudan sifariş əlavə edin.</p>
+                    <p class="text-xs text-zinc-400 mt-1">Şəkillərlə təqdim olunan bütün menyudan məhsulları seçib masaya əlavə edin.</p>
                 </div>
                 <div class="flex gap-2 flex-wrap">
                     <button onclick="filterCat('all')" class="cat-btn bg-emerald-500 text-black font-bold text-xs px-3 py-1.5 rounded-lg">Hamısı</button>
@@ -233,15 +233,6 @@
                     <button onclick="filterCat('food')" class="cat-btn bg-white/10 text-zinc-300 font-semibold text-xs px-3 py-1.5 rounded-lg">Mətbəx</button>
                     <button onclick="filterCat('dessert')" class="cat-btn bg-white/10 text-zinc-300 font-semibold text-xs px-3 py-1.5 rounded-lg">Desert</button>
                 </div>
-            </div>
-
-            <!-- Visual Tables Bar inside QR Guest Menu -->
-            <div class="glass rounded-2xl p-4">
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs font-bold text-emerald-400 uppercase mono"><i class="fas fa-chair mr-1.5"></i>Aktiv Masa Seçimi (QR Kodlar)</span>
-                    <span class="text-[11px] text-zinc-400">Hansı masadasınızsa üzərinə toxunun</span>
-                </div>
-                <div id="guest-tables-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-6">
@@ -568,7 +559,7 @@
             active.classList.remove('text-zinc-400', 'font-semibold');
             active.classList.add('bg-emerald-500', 'text-black', 'font-bold');
 
-            if (role === 'guest') { renderGuestTables(); renderCart(); }
+            if (role === 'guest') { renderCart(); }
             if (role === 'pos') renderPOS();
             if (role === 'history') renderHistory();
             if (role === 'admin') renderAdmin();
@@ -676,8 +667,7 @@
             document.getElementById('role-guest').innerHTML = `<i class="fas fa-qrcode mr-1"></i> Qonaq QR (${t.name})`;
             document.getElementById('guest-table-badge').innerText = `${t.name.toUpperCase()} • QR SESSİYA AKTİVDİR`;
             document.getElementById('guest-cart-title').innerText = t.name;
-            renderGuestTables();
-            renderCart();
+                        renderCart();
         }
 
         function renderMenu(cat = 'all') {
@@ -840,8 +830,7 @@
             document.getElementById('pay-cash-input').value = "0.00";
             document.getElementById('pay-card-input').value = "0.00";
             renderPOS();
-            renderGuestTables();
-            renderCart();
+                        renderCart();
         }
 
         function loadOneSplitShare() {
@@ -937,8 +926,7 @@
             document.getElementById('pay-card-input').value = "0.00";
             document.getElementById('auto-balance-toggle').checked = true;
             renderPOS();
-            renderGuestTables();
-            renderCart();
+                        renderCart();
         }
 
         function openReceiptModal(mode, info = null) {
@@ -1037,8 +1025,7 @@
         }
 
         renderMenu();
-        renderGuestTables();
-        renderCart();
+                renderCart();
         renderPOS();
     </script>
 </body>
