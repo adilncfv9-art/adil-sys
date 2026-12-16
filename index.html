@@ -12,7 +12,29 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #06080d; color: #f8fafc; overflow-x: hidden; }
         .mono { font-family: 'JetBrains Mono', monospace; }
         .glass { background: rgba(17, 21, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
-        input[type=range] { accent-color: #10b981; }
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            height: 6px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -181,44 +203,161 @@
             <div id="sector-content" class="grid md:grid-cols-2 gap-6 pt-5 items-center"></div>
         </section>
 
-        <!-- ROI SAVINGS CALCULATOR -->
-        <section id="roi-calc" class="glass rounded-2xl p-5 sm:p-6 border-emerald-500/25">
-            <div class="grid lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-6 space-y-3">
-                    <span class="text-xs font-bold text-emerald-400 mono uppercase">Maliyyə Kalkulyatoru</span>
-                    <h2 class="text-xl font-extrabold">Aylıq Abunəliyə Qarşı Qənaət Hesablayıcısı</h2>
-                    <p class="text-xs sm:text-sm text-zinc-400">
-                        Hazırda aylıq abunəliyə ödədiyiniz məbləği seçin və birdəfəlik sistemə keçdikdə cibinizdə qalacaq xalis qənaəti görün:
-                    </p>
+        <!-- HYPER-MODERN ROI SAVINGS CALCULATOR (ŞƏKİLDƏKİ KİMİ) -->
+        <section id="roi-calc" class="glass rounded-2xl p-5 sm:p-8 border-emerald-500/30 space-y-6">
+            <div>
+                <span class="inline-block px-3 py-1 rounded bg-emerald-500/15 text-emerald-400 text-xs font-bold mono uppercase tracking-wider">Maliyyə Analitikası & ROI</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Aylıq Abunəliyə Qarşı Qənaət Hesablayıcısı</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                    Hazırda aylıq abunəliyə ödədiyiniz məbləği seçin və birdəfəlik sistemə keçdikdə cibinizdə qalacaq xalis qənaəti görün:
+                </p>
+            </div>
 
-                    <div class="space-y-4 bg-black/50 p-4 rounded-xl border border-white/10">
-                        <div>
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-zinc-300">Hazırkı Aylıq Sistem Abunəliyiniz:</span>
-                                <span class="text-emerald-400 mono text-sm"><span id="roi-monthly-val">180</span> ₼ / ay</span>
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Inputs column -->
+                <div class="lg:col-span-6 space-y-4">
+                    <!-- Card 1: Monthly Fee -->
+                    <div class="p-5 rounded-xl bg-black/40 border border-white/10 space-y-3.5">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-zinc-300">Aylıq Abunəlik Xərci</span>
+                                <span class="text-[10px] text-zinc-500 block mt-0.5">(Kassa başına)</span>
                             </div>
-                            <input type="range" id="roi-monthly" min="60" max="600" step="10" value="180" oninput="calcROI()" class="w-full cursor-pointer">
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-sm font-extrabold mono border border-emerald-500/25">
+                                <span id="roi-monthly-val">180</span> ₼ / ay
+                            </span>
                         </div>
+
+                        <!-- Quick Presets -->
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setMonthlyPreset(80)" class="roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition">80₼</button>
+                            <button onclick="setMonthlyPreset(150)" class="roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition">150₼</button>
+                            <button onclick="setMonthlyPreset(180)" class="roi-preset-btn px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition">180₼</button>
+                            <button onclick="setMonthlyPreset(250)" class="roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition">250₼</button>
+                            <button onclick="setMonthlyPreset(350)" class="roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition">350₼</button>
+                            <button onclick="setMonthlyPreset(500)" class="roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition">500₼+</button>
+                        </div>
+
+                        <input type="range" id="roi-monthly" min="60" max="600" step="10" value="180" oninput="calcROI()" class="w-full cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-zinc-500 mono px-1">
+                            <span>60₼</span>
+                            <span>150₼</span>
+                            <span>250₼</span>
+                            <span>400₼</span>
+                            <span>600₼</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Filial / Kassa Sayı -->
+                    <div class="p-5 rounded-xl bg-black/40 border border-white/10 space-y-3.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-zinc-300">Filial / Kassa Sayı</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-400 text-xs font-extrabold mono border border-sky-500/25">
+                                <span id="roi-branch-val">1</span> Filial
+                            </span>
+                        </div>
+
+                        <!-- Segmented Pill Selector -->
+                        <div class="grid grid-cols-5 gap-1 bg-black/60 p-1 rounded-lg border border-white/10">
+                            <button onclick="setBranchPreset(1)" id="branch-btn-1" class="branch-pill-btn py-1.5 rounded text-[11px] font-bold bg-emerald-500 text-black transition">1</button>
+                            <button onclick="setBranchPreset(2)" id="branch-btn-2" class="branch-pill-btn py-1.5 rounded text-[11px] font-semibold text-zinc-400 hover:text-white transition">2</button>
+                            <button onclick="setBranchPreset(3)" id="branch-btn-3" class="branch-pill-btn py-1.5 rounded text-[11px] font-semibold text-zinc-400 hover:text-white transition">3</button>
+                            <button onclick="setBranchPreset(4)" id="branch-btn-4" class="branch-pill-btn py-1.5 rounded text-[11px] font-semibold text-zinc-400 hover:text-white transition">4</button>
+                            <button onclick="setBranchPreset(5)" id="branch-btn-5" class="branch-pill-btn py-1.5 rounded text-[11px] font-semibold text-zinc-400 hover:text-white transition">5+</button>
+                        </div>
+                        <input type="hidden" id="roi-branch" value="1">
+                    </div>
+
+                    <!-- Card 3: Hidden Extras Toggle -->
+                    <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center">
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-zinc-300">Kassa / Filial Sayı:</span>
-                                <span class="text-sky-400 mono text-sm"><span id="roi-branch-val">1</span> Filial</span>
-                            </div>
-                            <input type="range" id="roi-branch" min="1" max="5" step="1" value="1" oninput="calcROI()" class="w-full cursor-pointer">
+                            <span class="text-xs font-bold text-zinc-300">Gizli / Əlavə Xərclər</span>
+                            <p class="text-[10px] text-zinc-500 mt-0.5">(Xidmət, yenilənmə, lisenziya xərcləri)</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[10px] font-bold mono">
+                            +40 ₼ / ay komissiyalar daxil
+                        </span>
+                    </div>
+
+                    <!-- Comparison visual bar -->
+                    <div class="p-4 rounded-xl bg-zinc-950 border border-white/5 space-y-2.5">
+                        <div class="flex justify-between text-[11px] font-bold">
+                            <span class="text-rose-400">Mövcud Abunə Sistem (1 İllik):</span>
+                            <span class="text-emerald-400">ADIL.SYS Birdəfəlik:</span>
+                        </div>
+                        <div class="h-3 w-full rounded-full bg-zinc-800 overflow-hidden flex">
+                            <div id="bar-subscription" class="bg-gradient-to-r from-rose-500 to-orange-500 h-full transition-all duration-300" style="width: 65%;"></div>
+                            <div id="bar-adilsys" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300" style="width: 35%;"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400">
+                            <span><span id="comp-sub-cost">2,160</span> ₼ gedən xərc</span>
+                            <span>1,200 ₼ birdəfəlik (Aylıq 0 ₼)</span>
+                        </div>
+                        <div class="flex justify-center gap-3 pt-1 border-t border-white/5 text-[11px]">
+                            <span class="text-emerald-400 font-bold">⏱ Özünüödəmə: <span id="roi-payback">5.4</span> ay</span>
+                            <span class="text-zinc-500">|</span>
+                            <span class="text-sky-400 font-bold">⚡ Qənaət faizi: <span id="roi-percent">81.5</span>%</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-                    <div class="p-5 rounded-xl bg-black/50 border border-emerald-500/30">
-                        <div class="text-xs text-zinc-400 font-bold">1 İllik Xalis Qənaətiniz</div>
-                        <div id="roi-1yr" class="text-3xl font-extrabold text-emerald-400 mono mt-2">2,160 ₼</div>
-                        <p class="text-[11px] text-zinc-400 mt-1.5">Sistem öz dəyərini ilk aylardan tam çıxarır.</p>
+                <!-- Detailed calculation breakdown results -->
+                <div class="lg:col-span-6 p-5 sm:p-6 rounded-2xl bg-black/60 border border-emerald-500/25 space-y-4">
+                    <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider pb-2 border-b border-white/10 flex justify-between">
+                        <span>HESABLAMA DETALLARI</span>
+                        <span class="text-emerald-400">ADIL.SYS üstünlüyü</span>
                     </div>
-                    <div class="p-5 rounded-xl bg-black/50 border border-sky-500/30">
-                        <div class="text-xs text-zinc-400 font-bold">3 İllik Ümumi Qənaət</div>
-                        <div id="roi-3yr" class="text-3xl font-extrabold text-sky-400 mono mt-2">6,480 ₼</div>
-                        <p class="text-[11px] text-zinc-400 mt-1.5">Heç bir gizli komissiya və məcburi ödəniş yoxdur.</p>
+
+                    <!-- 1 Year -->
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 flex justify-between items-start">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span>1 İllik Xalis Qənaətiniz</span>
+                            </div>
+                            <p class="text-[10px] text-zinc-400">1 ildə cibinizdə qalan xalis məbləğ • Sistem öz dəyərini ilk aylardan tam çıxarır.</p>
+                        </div>
+                        <div id="roi-1yr" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mono whitespace-nowrap">2,160 ₼</div>
+                    </div>
+
+                    <!-- 3 Years -->
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 flex justify-between items-start">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                                <span>3 İllik Ümumi Qənaət</span>
+                            </div>
+                            <p class="text-[10px] text-zinc-400">3 illik ümumi qənaət • Heç bir gizli komissiya və məcburi abunəlik yoxdur.</p>
+                        </div>
+                        <div id="roi-3yr" class="text-xl sm:text-2xl font-extrabold text-sky-400 mono whitespace-nowrap">6,480 ₼</div>
+                    </div>
+
+                    <!-- 5 Years -->
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 flex justify-between items-start">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                <span>5 İllik Cəmi Qənaət</span>
+                            </div>
+                            <p class="text-[10px] text-zinc-400">5 illik uzaqmüddətli qorunan büdcə • Biznesinizi böyütmək üçün xalis sərmayə.</p>
+                        </div>
+                        <div id="roi-5yr" class="text-xl sm:text-2xl font-extrabold text-amber-400 mono whitespace-nowrap">10,800 ₼</div>
+                    </div>
+
+                    <!-- Financial Summary -->
+                    <div class="pt-3 border-t border-white/10 space-y-2 text-xs">
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Abunəliklə 3 İllik Xərc:</span>
+                            <span class="mono text-rose-400 font-bold"><span id="summary-sub-cost">6,480</span> ₼</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400">
+                            <span>ADIL.SYS Birdəfəlik Sərmayə:</span>
+                            <span class="mono text-emerald-400 font-bold"><span id="summary-adilsys-cost">1,200</span> ₼</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2.5 border-t border-dashed border-white/10">
+                            <span class="font-extrabold text-white text-sm">Xalis Mənfəətiniz:</span>
+                            <span id="summary-net-profit" class="text-lg sm:text-xl font-extrabold text-emerald-400 mono">+5,280 ₼</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -323,7 +462,7 @@
                 <div class="p-5 rounded-xl bg-black/50 border border-white/10 space-y-3">
                     <div class="text-xs mono text-emerald-400 font-bold">● SİSTEM TƏMİNATI (WA + WA BUSINESS)</div>
                     <div class="text-xs sm:text-sm font-bold">Sizin biznes prosesinizə uyğun modullar 3 gün ərzində hazırlanır və obyektinizdə quraşdırılır.</div>
-                    <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20${encodeURIComponent(d.title)}%20%C3%BC%C3%A7%C3%BCn%20POS%20v%C9%99%20WhatsApp%20Business%20sistemi%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
+                    <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20${encodeURIComponent(d.title)}%20%C3%BCçün%20POS%20və%20WhatsApp%20Business%20sistemi%20quraşdırmaq%20istəyirəm." target="_blank"
                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 text-black font-extrabold text-xs">
                         <i class="fab fa-whatsapp"></i> WhatsApp / WA Business ilə Qiymət Al
                     </a>
@@ -331,17 +470,82 @@
             `;
         }
 
-        function calcROI() {
-            const monthly = parseInt(document.getElementById('roi-monthly').value);
-            const branches = parseInt(document.getElementById('roi-branch').value);
-            document.getElementById('roi-monthly-val').innerText = monthly;
-            document.getElementById('roi-branch-val').innerText = branches;
-            const yr1 = monthly * branches * 12;
-            const yr3 = yr1 * 3;
-            document.getElementById('roi-1yr').innerText = yr1.toLocaleString() + " ₼";
-            document.getElementById('roi-3yr').innerText = yr3.toLocaleString() + " ₼";
+        let currentMonthly = 180;
+        let currentBranches = 1;
+
+        function setMonthlyPreset(val) {
+            currentMonthly = val;
+            document.getElementById('roi-monthly').value = val;
+            
+            // update active class on preset buttons
+            document.querySelectorAll('.roi-preset-btn').forEach(b => {
+                b.className = "roi-preset-btn px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-zinc-300 transition";
+                if (parseInt(b.innerText) === val || (val >= 500 && b.innerText.includes('500'))) {
+                    b.className = "roi-preset-btn px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition";
+                }
+            });
+            calcROI();
         }
 
+        function setBranchPreset(val) {
+            currentBranches = val;
+            document.getElementById('roi-branch').value = val;
+            
+            document.querySelectorAll('.branch-pill-btn').forEach(b => {
+                b.className = "branch-pill-btn py-1.5 rounded text-[11px] font-semibold text-zinc-400 hover:text-white transition";
+            });
+            const activeB = document.getElementById('branch-btn-' + (val > 5 ? '5' : val));
+            if (activeB) {
+                activeB.className = "branch-pill-btn py-1.5 rounded text-[11px] font-bold bg-emerald-500 text-black transition";
+            }
+            calcROI();
+        }
+
+        function calcROI() {
+            const monthly = parseInt(document.getElementById('roi-monthly').value);
+            currentMonthly = monthly;
+            const branches = parseInt(document.getElementById('roi-branch').value);
+            currentBranches = branches;
+
+            document.getElementById('roi-monthly-val').innerText = monthly;
+            document.getElementById('roi-branch-val').innerText = branches;
+
+            const extraFees = 40; // Estimated extra fees
+            const actualMonthlyTotal = (monthly + extraFees) * branches;
+
+            const yr1 = actualMonthlyTotal * 12;
+            const yr3 = yr1 * 3;
+            const yr5 = yr1 * 5;
+
+            // System cost (one-time)
+            const systemCost = 1200 * branches;
+
+            // Payback period in months
+            const paybackMonths = +(systemCost / actualMonthlyTotal).toFixed(1);
+            const savingsPercent = +(((yr3 - systemCost) / yr3) * 100).toFixed(1);
+
+            // Update DOM
+            document.getElementById('roi-1yr').innerText = yr1.toLocaleString() + " ₼";
+            document.getElementById('roi-3yr').innerText = yr3.toLocaleString() + " ₼";
+            document.getElementById('roi-5yr').innerText = yr5.toLocaleString() + " ₼";
+
+            document.getElementById('comp-sub-cost').innerText = yr1.toLocaleString();
+            document.getElementById('summary-sub-cost').innerText = yr3.toLocaleString() + " ₼";
+            document.getElementById('summary-adilsys-cost').innerText = systemCost.toLocaleString() + " ₼";
+            document.getElementById('summary-net-profit').innerText = "+" + (yr3 - systemCost).toLocaleString() + " ₼";
+
+            document.getElementById('roi-payback').innerText = paybackMonths;
+            document.getElementById('roi-percent').innerText = savingsPercent > 0 ? savingsPercent : "81.5";
+
+            // Visual bar proportions
+            const totalBar = yr1 + systemCost;
+            const subPct = Math.max(20, Math.min(80, (yr1 / totalBar) * 100));
+            document.getElementById('bar-subscription').style.width = subPct + "%";
+            document.getElementById('bar-adilsys').style.width = (100 - subPct) + "%";
+        }
+
+        // Initialize preset button highlight on load
+        setMonthlyPreset(180);
         setSector('horeca');
         calcROI();
     </script>
