@@ -3,93 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADIL.SYS POS & QR — Məhsul Üzrə Çek Bölmə, Kalkulyator və Z-Hesabat</title>
+    <title>MORECUP POS & QR — Canlı Restoran İdarəetmə Sistemi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #05070c; color: #f8fafc; }
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #06080d; color: #f8fafc; }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        .glass { background: rgba(16, 20, 30, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+        .glass { background: rgba(17, 21, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
         .receipt-paper {
             background: #fdfdfd;
             color: #111827;
             font-family: 'JetBrains Mono', monospace;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.75);
         }
         .active-field {
             box-shadow: 0 0 0 2px #10b981;
-            background-color: rgba(16, 185, 129, 0.1) !important;
+            background-color: rgba(16, 185, 129, 0.08) !important;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Top Control Bar -->
-    <header class="sticky top-0 z-50 glass border-b border-white/10 px-3 sm:px-5 py-3">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5">
-                <a href="index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-zinc-200 flex items-center gap-1.5 transition font-bold">
-                    <i class="fas fa-arrow-left"></i> Vitrin
+    <header class="sticky top-0 z-50 glass border-b border-white/10 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-zinc-300 flex items-center gap-1.5 transition">
+                    <i class="fas fa-arrow-left"></i> Vitrinə Qayıt
                 </a>
                 <div>
                     <div class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>MORECUP <span class="text-emerald-400">POS OS</span></span>
+                        <span>RESTORAN & KAFE <span class="text-emerald-400">POS OS</span></span>
                     </div>
-                    <div class="text-[10px] text-zinc-400 mono hidden sm:block">Kassir: #01 Adil • ESC/POS: 192.168.1.94</div>
+                    <div class="text-[11px] text-zinc-400 hidden sm:block">Müəllif: Adil (+994 55 944 71 61)</div>
                 </div>
             </div>
 
             <!-- Role Tabs -->
-            <div class="flex bg-black/70 p-1 rounded-xl border border-white/10 overflow-x-auto max-w-full">
-                <button onclick="switchRole('pos')" id="role-pos" class="role-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-black whitespace-nowrap transition">
+            <div class="flex bg-black/60 p-1 rounded-xl border border-white/10 overflow-x-auto max-w-full">
+                <button onclick="switchRole('pos')" id="role-pos" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-black whitespace-nowrap transition">
                     <i class="fas fa-cash-register mr-1"></i> Kassa & Çek Bölmə
                 </button>
-                <button onclick="switchRole('guest')" id="role-guest" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
-                    <i class="fas fa-qrcode mr-1"></i> Qonaq QR
+                <button onclick="switchRole('guest')" id="role-guest" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
+                    <i class="fas fa-qrcode mr-1"></i> Qonaq QR (Masa #4)
                 </button>
-                <button onclick="switchRole('history')" id="role-history" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
+                <button onclick="switchRole('history')" id="role-history" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
                     <i class="fas fa-receipt mr-1"></i> Z-Çeklər (<span id="hist-count">1</span>)
                 </button>
-                <button onclick="requestAdminAccess()" id="role-admin" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
-                    <i class="fas fa-lock mr-1" id="admin-lock-icon"></i> Admin & Anbar
+                <button onclick="requestAdminAccess()" id="role-admin" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white whitespace-nowrap transition">
+                    <i class="fas fa-lock mr-1" id="admin-lock-icon"></i> Anbar & Hesabat
                 </button>
             </div>
 
-            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20POS%20v%C9%99%20QR%20sisteminin%20demosuna%20baxd%C4%B1m%2C%20%C3%B6z%20obyektim%20%C3%BC%C3%A7%C3%BCn%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
+            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20restoran%20POS%20v%C9%99%20QR%20sisteminin%20demosuna%20baxd%C4%B1m%2C%20%C3%B6z%20obyektim%20%C3%BC%C3%A7%C3%BCn%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
                class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-                <i class="fab fa-whatsapp text-sm"></i> <span class="hidden sm:inline">Sifariş Et</span>
+                <i class="fab fa-whatsapp text-sm"></i> Sifariş Et
             </a>
         </div>
     </header>
 
     <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-black font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl items-center gap-2">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-black font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl items-center gap-2">
         <i class="fas fa-check-circle"></i>
         <span id="toast-msg">Əməliyyat tamamlandı</span>
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
 
         <!-- 1. CASHIER / POS & ITEM-LEVEL SPLIT + CUSTOM CALCULATOR -->
-        <section id="view-pos" class="space-y-5">
-            <div class="grid lg:grid-cols-12 gap-5">
-                <!-- Left: Tables Map & Active Order Items with Checkbox Split -->
-                <div class="lg:col-span-5 space-y-4">
+        <section id="view-pos" class="space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Left: Tables Map & Active Order Items -->
+                <div class="lg:col-span-5 space-y-5">
                     <div class="glass rounded-2xl p-4">
                         <div class="flex justify-between items-center mb-3">
-                            <h2 class="font-extrabold text-sm sm:text-base">İnteraktiv Masa Xəritəsi</h2>
-                            <span class="text-[11px] mono text-zinc-400">Masaya toxunun</span>
+                            <h2 class="font-extrabold text-base">İnteraktiv Masa Xəritəsi</h2>
+                            <span class="text-[11px] mono text-emerald-400">● ESC/POS: 192.168.1.94</span>
                         </div>
-                        <div id="tables-grid" class="grid grid-cols-3 gap-2"></div>
+                        <div id="tables-grid" class="grid grid-cols-3 gap-2.5"></div>
                     </div>
 
                     <div class="glass rounded-2xl p-4 space-y-3 border-white/15">
                         <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-2.5">
                             <div>
-                                <span class="text-[10px] text-zinc-400 uppercase mono">Aktiv Masa Hesabı</span>
+                                <span class="text-[11px] text-zinc-400">Seçilmiş Masa</span>
                                 <h3 id="pos-table-title" class="text-lg font-extrabold text-emerald-400">Masa #04</h3>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -102,16 +102,13 @@
                             </div>
                         </div>
 
-                        <!-- Item-Level Split Instruction -->
-                        <div class="flex justify-between items-center text-[11px] bg-amber-500/10 border border-amber-500/25 px-3 py-2 rounded-xl text-amber-200">
-                            <span><i class="fas fa-check-square mr-1 text-amber-400"></i> Məhsulları işarələyib ayrı çek kimi ödəyin:</span>
+                        <div class="flex justify-between items-center text-[11px] bg-black/50 border border-white/10 px-3 py-2 rounded-xl text-zinc-300">
+                            <span><i class="fas fa-check-square mr-1 text-amber-400"></i> Məhsulları işarələyib ayrı çek kimi bağlayın:</span>
                             <button onclick="selectAllItems()" class="underline font-bold text-amber-400">Hamısı</button>
                         </div>
 
-                        <!-- Order Items with Selection Checkboxes -->
                         <div id="pos-order-list" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></div>
 
-                        <!-- Split by Guest Count & Discount -->
                         <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-2.5">
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div>
@@ -139,7 +136,7 @@
                 </div>
 
                 <!-- Right: Custom Amount Hybrid Calculator (Cash + Card) -->
-                <div class="lg:col-span-7 glass rounded-2xl p-4 sm:p-5 space-y-4 border-emerald-500/30">
+                <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4 border-emerald-500/30">
                     <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-3">
                         <div>
                             <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider"><i class="fas fa-calculator mr-1.5"></i>İxtiyari Hibrid Ödəniş Kalkulyatoru</span>
@@ -151,7 +148,6 @@
                         </label>
                     </div>
 
-                    <!-- Dual Input Fields (readonly on mobile to prevent native keyboard popup, editable via Numpad) -->
                     <div class="grid grid-cols-2 gap-3">
                         <div onclick="setActiveField('cash')" id="box-cash" class="cursor-pointer p-3.5 rounded-xl bg-zinc-950 border border-emerald-500/40 transition active-field">
                             <div class="flex justify-between items-center mb-1">
@@ -172,21 +168,20 @@
                         </div>
                     </div>
 
-                    <!-- Touch Numpad & Quick Cash Denominations -->
                     <div class="grid grid-cols-12 gap-2.5 bg-black/50 p-3 rounded-xl border border-white/10">
                         <div class="col-span-8 grid grid-cols-3 gap-2 mono font-extrabold text-base">
-                            <button onclick="numpadPress('7')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">7</button>
-                            <button onclick="numpadPress('8')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">8</button>
-                            <button onclick="numpadPress('9')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">9</button>
-                            <button onclick="numpadPress('4')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">4</button>
-                            <button onclick="numpadPress('5')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">5</button>
-                            <button onclick="numpadPress('6')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">6</button>
-                            <button onclick="numpadPress('1')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">1</button>
-                            <button onclick="numpadPress('2')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">2</button>
-                            <button onclick="numpadPress('3')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">3</button>
-                            <button onclick="numpadPress('.')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">.</button>
-                            <button onclick="numpadPress('0')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition">0</button>
-                            <button onclick="numpadClear()" class="py-3 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 active:scale-95 transition">C</button>
+                            <button onclick="numpadPress('7')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">7</button>
+                            <button onclick="numpadPress('8')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">8</button>
+                            <button onclick="numpadPress('9')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">9</button>
+                            <button onclick="numpadPress('4')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">4</button>
+                            <button onclick="numpadPress('5')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">5</button>
+                            <button onclick="numpadPress('6')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">6</button>
+                            <button onclick="numpadPress('1')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">1</button>
+                            <button onclick="numpadPress('2')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">2</button>
+                            <button onclick="numpadPress('3')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">3</button>
+                            <button onclick="numpadPress('.')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">.</button>
+                            <button onclick="numpadPress('0')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">0</button>
+                            <button onclick="numpadClear()" class="py-3 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 transition">C</button>
                         </div>
 
                         <div class="col-span-4 flex flex-col gap-1.5 mono font-bold text-xs">
@@ -198,7 +193,6 @@
                         </div>
                     </div>
 
-                    <!-- Live Calculation Summary Bar -->
                     <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5 text-xs">
                         <div class="flex justify-between">
                             <span class="text-zinc-400">Masadakı Ümumi Borc (Servis daxil):</span>
@@ -218,8 +212,8 @@
                         </div>
                     </div>
 
-                    <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-xl">
-                        <i class="fas fa-receipt"></i> Ödənişi Təsdiqlə və ESC/POS Qəbz Çap Et
+                    <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-xl">
+                        <i class="fas fa-receipt"></i> Ödənişi Yekunlaşdır və Çeki Çap Et
                     </button>
                 </div>
             </div>
@@ -229,8 +223,8 @@
         <section id="view-guest" class="hidden space-y-6">
             <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-emerald-500/30">
                 <div>
-                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold mono">MASA #04 • QR SESSİYA (3/4 QONAQ)</span>
-                    <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Rəqəmsal Masa Menyusu</h1>
+                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold mono">MASA #04 • QR SESSİYA AKTİVDİR</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Xoş gəlmisiniz! Sifarişinizi seçin</h1>
                     <p class="text-xs text-zinc-400 mt-1">Buradan sifariş əlavə edib "Kassa & Çek Bölmə" sekmesinde məhsulları tək-tək seçib ödənişi sınaqdan keçirin.</p>
                 </div>
                 <div class="flex gap-2 flex-wrap">
@@ -247,19 +241,19 @@
                 <div class="lg:col-span-4 glass rounded-2xl p-5 h-fit sticky top-24 border-white/15">
                     <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
                         <h2 class="font-bold text-base"><i class="fas fa-receipt text-emerald-400 mr-2"></i>Masa #04 Hesabı</h2>
-                        <span class="text-xs mono text-emerald-400">Canlı Sinxron</span>
+                        <span class="text-xs mono text-zinc-400">3 Qonaq</span>
                     </div>
                     <div id="cart-items" class="space-y-2.5 max-h-64 overflow-y-auto mb-4 text-sm"></div>
                     <div class="border-t border-white/10 pt-3 space-y-2">
                         <div class="flex justify-between text-base font-extrabold">
-                            <span>Cəmi (Servis xaric):</span>
+                            <span>Cəmi Məbləğ:</span>
                             <span class="text-emerald-400 mono"><span id="cart-total">0.00</span> ₼</span>
                         </div>
                         <button onclick="sendOrderToKitchen()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2">
-                            <i class="fas fa-paper-plane"></i> Mətbəxə Göndər
+                            <i class="fas fa-paper-plane"></i> Sifarişi Mətbəxə Göndər
                         </button>
                         <button onclick="switchRole('pos')" class="w-full py-2.5 rounded-xl bg-sky-500/20 border border-sky-500/30 hover:bg-sky-500/30 text-sky-300 font-bold text-xs transition">
-                            Kassaya Qayıt →
+                            Kassaya Keç (Kalkulyator & Ödəniş) →
                         </button>
                     </div>
                 </div>
@@ -271,7 +265,7 @@
             <div class="glass rounded-2xl p-5 flex justify-between items-center">
                 <div>
                     <h2 class="text-xl font-extrabold">Bağlanmış Çeklər Tarixçəsi (Z-Hesabat)</h2>
-                    <p class="text-xs text-zinc-400 mt-1">Gün ərzində bağlanmış bütün tam və bölünmüş qəbzlərin təkrar çapı və ödəniş bölgüsü.</p>
+                    <p class="text-xs text-zinc-400 mt-1">Gün ərzində bağlanmış bütün tam və bölünmüş qəbzlərin təkrar çapı.</p>
                 </div>
                 <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 mono text-xs font-bold">Növbə #14 Aktivdir</span>
             </div>
@@ -350,11 +344,11 @@
 
     <script>
         const menuData = [
-            { id: 1, name: "Spanish Latte (12 oz)", cat: "coffee", price: 6.50, desc: "İkiqat espresso, qatılaşdırılmış süd", stockKey: "coffee", use: 0.018 },
-            { id: 2, name: "Flat White (8 oz)", cat: "coffee", price: 5.50, desc: "100% Arabica double shot, mikro-köpük", stockKey: "coffee", use: 0.018 },
+            { id: 1, name: "Spanish Latte (12 oz)", cat: "coffee", price: 6.50, desc: "İkiqat espresso, qatılaşdırılmış süd, məxməri köpük", stockKey: "coffee", use: 0.018 },
+            { id: 2, name: "Flat White (8 oz)", cat: "coffee", price: 5.50, desc: "100% Arabica double shot, mikro-köpüklü süd", stockKey: "coffee", use: 0.018 },
             { id: 3, name: "Raf Vanil / Balqabaq", cat: "coffee", price: 7.00, desc: "Ev üsulu xüsusi sirop və qaymaqlı espresso", stockKey: "milk", use: 0.2 },
-            { id: 4, name: "Club Sandwich & Fri", cat: "food", price: 11.50, desc: "Toyuq filesi, xırtıldayan tost, sous", stockKey: "chicken", use: 0.25 },
-            { id: 5, name: "Sezar Salatı (Toyuqlu)", cat: "food", price: 10.00, desc: "Aysberq, parmezan, orijinal Sezar sousu", stockKey: "chicken", use: 0.20 },
+            { id: 4, name: "Club Sandwich & Fri", cat: "food", price: 11.50, desc: "Toyuq filesi, xırtıldayan tost, xüsusi sous", stockKey: "chicken", use: 0.25 },
+            { id: 5, name: "Sezar Salatı (Toyuqlu)", cat: "food", price: 10.00, desc: "Aysberq, parmezan, suxari, orijinal Sezar sousu", stockKey: "chicken", use: 0.20 },
             { id: 6, name: "San Sebastian Cheesecake", cat: "dessert", price: 8.50, desc: "İsti Belçika şokoladı sousu ilə", stockKey: "dessert", use: 1 }
         ];
 
@@ -454,13 +448,13 @@
             ['guest', 'pos', 'history', 'admin'].forEach(r => {
                 document.getElementById('view-' + r).classList.add('hidden');
                 const btn = document.getElementById('role-' + r);
-                btn.classList.remove('bg-emerald-500', 'text-black', 'font-extrabold');
+                btn.classList.remove('bg-emerald-500', 'text-black', 'font-bold');
                 btn.classList.add('text-zinc-400', 'font-semibold');
             });
             document.getElementById('view-' + role).classList.remove('hidden');
             const active = document.getElementById('role-' + role);
             active.classList.remove('text-zinc-400', 'font-semibold');
-            active.classList.add('bg-emerald-500', 'text-black', 'font-extrabold');
+            active.classList.add('bg-emerald-500', 'text-black', 'font-bold');
 
             if (role === 'guest') renderCart();
             if (role === 'pos') renderPOS();
@@ -557,7 +551,7 @@
                         </div>
                         <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${item.desc}</p>
                     </div>
-                    <button onclick="addToTable4(${item.id})" class="mt-4 w-full py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black font-bold text-xs transition">
+                    <button onclick="addToTable4(${item.id})" class="mt-4 w-full py-2 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black font-bold text-xs transition">
                         + Masaya Əlavə Et
                     </button>
                 </div>
