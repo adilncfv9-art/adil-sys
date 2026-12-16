@@ -3,502 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADİL.SYS — Biznes Avtomatlaşdırma & Vahid İdarəetmə Memarlığı</title>
-    <meta name="description" content="Restoran, kafe və ticarət obyektləri üçün aylıq ağır abunəlik olmadan müstəqil POS, QR Menyu, Anbar və AI WhatsApp Bot ekosistemləri.">
+    <title>ADIL.SYS — Biznes Avtomatlaşdırma, POS & AI Satış Sistemləri | Bakı</title>
+    <meta name="description" content="Aylıq ağır abunəlik olmadan restoran, kafe və ticarət obyektləri üçün POS kassa, QR masa menyusu, anbar uçotu və WhatsApp AI satış sistemləri.">
+    <meta property="og:title" content="ADIL.SYS — Müstəqil POS, QR Menyu & AI Biznes Sistemləri">
+    <meta property="og:description" content="Birdəfəlik quraşdırma, internetsiz (Offline) işləmə, ixtiyari Nağd+Kart kalkulyatoru və 24/7 WhatsApp hesabat.">
+    <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        
-        :root {
-            --bg-main: #030305;
-            --card-bg: rgba(14, 15, 22, 0.72);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-main);
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-
-        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
-
-        /* Modern Grid Background */
-        .bg-grid-pattern {
-            background-size: 44px 44px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
-        }
-
-        /* Bento Card with Spotlight Border */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #05070c; color: #f8fafc; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
         .bento-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(145deg, rgba(20, 25, 38, 0.92), rgba(11, 14, 22, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(16px);
-            border-radius: 24px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .bento-card:hover {
-            border-color: rgba(52, 211, 153, 0.35);
+            border-color: rgba(16, 185, 129, 0.4);
             transform: translateY(-3px);
+            box-shadow: 0 20px 45px -15px rgba(16, 185, 129, 0.15);
         }
-        .bento-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(52, 211, 153, 0.08), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18), transparent 65%);
         }
-        .bento-card:hover::before { opacity: 1; }
-
-        /* Shimmer Text */
-        .hero-gradient {
-            background: linear-gradient(135deg, #ffffff 25%, #34d399 65%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Animated Pill */
-        .cta-primary {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            box-shadow: 0 0 30px -5px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
-            transition: all 0.25s ease;
-        }
-        .cta-primary:hover {
-            box-shadow: 0 0 45px -2px rgba(16, 185, 129, 0.75), inset 0 1px 0 rgba(255,255,255,0.4);
-            transform: scale(1.02);
-        }
-
-        /* Range Slider Custom */
-        input[type=range] {
-            -webkit-appearance: none;
-            background: rgba(255,255,255,0.1);
-            height: 6px;
-            border-radius: 999px;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #10b981;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.8);
-        }
+        input[type=range] { accent-color: #10b981; }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-black">
+<body class="hero-glow">
 
-    <!-- Ambient Glows -->
-    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
-    <div class="fixed top-[-150px] left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-emerald-500/15 blur-[150px] rounded-full pointer-events-none z-0"></div>
-    <div class="fixed bottom-[-150px] right-[-100px] w-[500px] h-[350px] bg-sky-500/10 blur-[140px] rounded-full pointer-events-none z-0"></div>
-
-    <!-- Floating Glass Navbar -->
-    <header class="fixed top-4 left-0 right-0 z-50 px-4">
-        <nav class="max-w-5xl mx-auto bg-zinc-950/75 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 border-b border-white/10 bg-[#05070c]/85 backdrop-blur-xl px-4 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <a href="#" class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-black font-extrabold text-sm shadow-lg">
-                    A
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-black font-black text-base shadow-lg shadow-emerald-500/20">A</div>
+                <div>
+                    <span class="font-extrabold tracking-tight text-base sm:text-lg">ADIL<span class="text-emerald-400">.SYS</span></span>
+                    <span class="block text-[10px] text-zinc-400 mono -mt-1">ENTERPRISE AUTOMATION</span>
                 </div>
-                <span class="font-extrabold tracking-tight text-base">ADİL<span class="text-emerald-400">.SYS</span></span>
             </a>
 
-            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
-                <a href="#bento" class="hover:text-white transition">Ekosistem</a>
-                <a href="restoran-demo.html" class="hover:text-white transition">Canlı Sistem</a>
-                <a href="#qenaet" class="hover:text-white transition">Qənaət Kalkulyatoru</a>
-                <a href="#proses" class="hover:text-white transition">Necə Qurulur?</a>
+            <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
+                <a href="#features" class="hover:text-emerald-400 transition">Sistem İmkanları</a>
+                <a href="#sectors" class="hover:text-emerald-400 transition">Biznes Sahələri</a>
+                <a href="#roi-calc" class="hover:text-emerald-400 transition">Qənaət Kalkulyatoru</a>
+                <a href="#roadmap" class="hover:text-emerald-400 transition">Quraşdırma</a>
             </div>
 
-            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20vahid%20avtomatla%C5%9Fd%C4%B1rma%20sistemi%20il%C9%99%20maraqlan%C4%B1ram." target="_blank"
-               class="bg-white text-black hover:bg-emerald-400 font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 transition">
-                <i class="fab fa-whatsapp text-sm text-emerald-600"></i>
-                <span>Əlaqə</span>
-            </a>
-        </nav>
-    </header>
+            <div class="flex items-center gap-2">
+                <a href="restoran-demo.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Canlı POS Demo
+                </a>
+                <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20ADIL.SYS%20avtomatla%C5%9Fd%C4%B1rma%20v%C9%99%20POS%20sistemi%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank"
+                   class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition flex items-center gap-1.5">
+                    <i class="fab fa-whatsapp text-sm"></i> <span class="hidden sm:inline">Əlaqə</span>
+                </a>
+            </div>
+        </div>
+    </nav>
 
     <!-- HERO SECTION -->
-    <section class="relative z-10 pt-32 pb-16 px-4 max-w-6xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300 mb-7">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>Bakı • Restoran, Kafe & Ticarət Avtomatlaşdırma Memarlığı</span>
+    <header class="max-w-7xl mx-auto px-4 pt-12 pb-16 sm:pt-20 sm:pb-24 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-6">
+            <i class="fas fa-shield-halved"></i> Aylıq Ağır Abunəlik Yoxdur • İnternetsiz (Offline) İşləyir • 100% Sizə Məxsusdur
         </div>
 
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto mb-6">
-            Aylıq abunəlik ödəməyin. <br>
-            <span class="hero-gradient">Öz sisteminizə sahib olun.</span>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.12]">
+            Biznesinizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Vahid İntellektual Sistemlə</span> İdarə Edin
         </h1>
 
-        <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            POS kassa, QR masa menyusu, mətbəx/bar termal printerləri, canlı anbar uçotu və rəhbərə axşam hesabatı göndərən AI WhatsApp botu — hamısı <strong>tək mərkəzdə, 100% sizə məxsus.</strong>
+        <p class="text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto mt-5 leading-relaxed">
+            Restoran, kafe, market və xidmət obyektləri üçün POS kassa, məhsul üzrə çek bölmə, ixtiyari Nağd+Kart kalkulyatoru, QR masa menyusu, canlı anbar və avtomatik WhatsApp AI hesabat ekosistemi.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-16">
-            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20obyektim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20audit%20v%C9%99%20canl%C4%B1%20demo%20ist%C9%99yir%C9%99m." target="_blank"
-               class="cta-primary w-full sm:w-auto text-black font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5">
-                <i class="fab fa-whatsapp text-xl"></i>
-                <span>Pulsuz Audit & Demo Tələb Et</span>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
+            <a href="restoran-demo.html" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-500/20">
+                <i class="fas fa-cash-register"></i> Canlı Restoran POS & QR Sınaq Et
             </a>
-            <a href="restoran-demo.html"
-               class="w-full sm:w-auto bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white font-semibold text-sm sm:text-base px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition">
-                <i class="fas fa-terminal text-emerald-400"></i>
-                <span>Canlı İnterfeysə Bax</span>
+            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20obyektim%20%C3%BC%C3%A7%C3%BCn%20canl%C4%B1%20t%C9%99qdimat%20v%C9%99%20qiym%C9%99t%20t%C9%99klifi%20almaq%20ist%C9%99yir%C9%99m." target="_blank"
+               class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2.5">
+                <i class="fab fa-whatsapp text-emerald-400 text-lg"></i> Bakıda Canlı Təqdimat Təyin Et
             </a>
         </div>
 
-        <!-- Hero Live Dashboard Preview Window -->
-        <div class="bento-card p-2 sm:p-3 max-w-4xl mx-auto text-left shadow-[0_20px_80px_-15px_rgba(16,185,129,0.2)]">
-            <div class="bg-[#090a0f] rounded-2xl border border-white/10 overflow-hidden">
-                <!-- Window Top Bar -->
-                <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                        <span class="ml-2 text-[11px] font-mono-code text-zinc-500">adil-core-hub // local-server:online</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-[11px] font-mono-code text-emerald-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 0.04s Gecikmə • Oflayn Rejim Hazır
-                    </div>
-                </div>
+        <!-- Live Telemetry Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mt-14">
+            <div class="bento-card rounded-2xl p-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mono">0 ₼/ay</div>
+                <div class="text-xs text-zinc-400 mt-1">Məcburi İcarə Haqqı</div>
+            </div>
+            <div class="bento-card rounded-2xl p-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white mono">&lt; 0.2s</div>
+                <div class="text-xs text-zinc-400 mt-1">ESC/POS Qəbz Çapı</div>
+            </div>
+            <div class="bento-card rounded-2xl p-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mono">Offline</div>
+                <div class="text-xs text-zinc-400 mt-1">İnternetsiz Lokal Şəbəkə</div>
+            </div>
+            <div class="bento-card rounded-2xl p-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 mono">24/7 AI</div>
+                <div class="text-xs text-zinc-400 mt-1">WhatsApp Gün Sonu Botu</div>
+            </div>
+        </div>
+    </header>
 
-                <!-- Metrics Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-                    <div class="p-4">
-                        <div class="text-[11px] text-zinc-500 uppercase font-semibold">Bugünkü Kassa</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-white mt-1">1,645.00 ₼</div>
-                        <div class="text-[11px] text-emerald-400 mt-1"><i class="fas fa-arrow-up"></i> +18% dünənə nisbətən</div>
+    <!-- BENTO GRID FEATURES -->
+    <section id="features" class="max-w-7xl mx-auto px-4 py-12 space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <div>
+                <span class="text-xs font-bold text-emerald-400 mono uppercase">Sistem Arxitekturası</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Real Kassa və Əməliyyat Üstünlükləri</h2>
+            </div>
+            <a href="restoran-demo.html" class="text-xs font-bold text-emerald-400 hover:underline">Bütün funksiyaları canlı test et →</a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5">
+            <!-- Feature 1: Hybrid Calculator & Item Split -->
+            <div class="md:col-span-7 bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg mb-5">
+                        <i class="fas fa-calculator"></i>
                     </div>
-                    <div class="p-4">
-                        <div class="text-[11px] text-zinc-500 uppercase font-semibold">Aktiv Masalar</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-sky-400 mt-1">9 / 14</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">QR Sifariş: Aktiv</div>
-                    </div>
-                    <div class="p-4">
-                        <div class="text-[11px] text-zinc-500 uppercase font-semibold">Xalis Mənfəət</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">712.40 ₼</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">Maya dəyəri çıxılıb</div>
-                    </div>
-                    <div class="p-4">
-                        <div class="text-[11px] text-zinc-500 uppercase font-semibold">Termal Printer</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-white mt-1">ESC/POS</div>
-                        <div class="text-[11px] text-emerald-400 mt-1">Mətbəx & Bar qoşuludur</div>
-                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">İxtiyari Kalkulyatorlu Hibrid Ödəniş & Məhsul Üzrə Çek Bölmə</h3>
+                    <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
+                        Kassir və ya qonaq hesabın istənilən hissəsini kartla, qalanını nağd ödəyə bilər — daxili kalkulyator qalığı və qaytarımı saniyədə hesablayır. Masadakı məhsulları tək-tək seçərək ayrı çek kimi bağlamaq və ya nəfər sayına bölmək mümkündür.
+                    </p>
                 </div>
+                <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
+                    <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">İxtiyari Kalkulyator: Nağd + Kart</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300">Məhsul Seçərək Çek Bölmə</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300">10% Servis & Takeaway</span>
+                </div>
+            </div>
+
+            <!-- Feature 2: QR Table Ordering -->
+            <div class="md:col-span-5 bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg mb-5">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Masa Üzrə Ağıllı QR Menyu</h3>
+                    <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
+                        Qonaq masadakı QR kodu oxudur, menyuya baxır və sifarişi birbaşa mətbəx/bar printerinə göndərir. Qonaq sayına görə sessiya limiti saxta sifarişlərin qarşısını alır.
+                    </p>
+                </div>
+                <div class="mt-6 p-3.5 rounded-2xl bg-black/50 border border-white/10 text-xs mono text-zinc-300">
+                    <span class="text-emerald-400">✓</span> Masa bağlandıqda QR sessiya avtomatik sıfırlanır
+                </div>
+            </div>
+
+            <!-- Feature 3: Security & Roles -->
+            <div class="md:col-span-4 bento-card rounded-3xl p-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                    <i class="fas fa-user-lock"></i>
+                </div>
+                <h3 class="text-lg font-extrabold">PIN Təhlükəsizlik & Rollar</h3>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                    Ofisiant, kassir və admin girişləri PIN kodla ayrılır. Endirim tətbiqi, çek ləğvi və xalis mənfəət hesabatları yalnız admin icazəsi ilə açılır.
+                </p>
+            </div>
+
+            <!-- Feature 4: Stock & ESC/POS -->
+            <div class="md:col-span-4 bento-card rounded-3xl p-6">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <h3 class="text-lg font-extrabold">Reseptura & Avto-Anbar</h3>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                    Hər satılan qəhvə və ya yeməyin tərkibindəki qramaj anbardan avtomatik silinir. Kritik həddə çatanda sistem xəbərdarlıq verir.
+                </p>
+            </div>
+
+            <!-- Feature 5: WhatsApp AI Agents -->
+            <div class="md:col-span-4 bento-card rounded-3xl p-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="text-lg font-extrabold">WhatsApp & Telegram Botları</h3>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                    Gün sonunda Nağd/Kart dövriyyəsi, xalis mənfəət və silinən məhsullar avtomatik sahibkarın WhatsApp nömrəsinə göndərilir.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- BENTO GRID ECOSYSTEM -->
-    <section id="bento" class="relative z-10 py-20 px-4 max-w-6xl mx-auto">
-        <div class="mb-12">
-            <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">// VAHİD ARXİTEKTURA</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Tək Sistem. Dörd Güclü Modul.</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <!-- Big Card 1 (7 cols) -->
-            <div class="bento-card md:col-span-7 p-7 flex flex-col justify-between">
+    <!-- SECTORS TABS -->
+    <section id="sectors" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="bento-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
                 <div>
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg mb-5">
-                        <i class="fas fa-cash-register"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2.5">Sürətli POS & Ağıllı QR Masa Menyusu</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        Ofisiant, kassir və admin rolları tam ayrılıb. Müştəri masadakı QR kodu oxudur, yalnız həmin masanın qonaq sayına uyğun sifariş verir. Sifariş təsdiqlənən an mətbəx və bar printerlərindən <strong>ESC/POS</strong> çeki çıxır.
-                    </p>
+                    <span class="text-xs font-bold text-cyan-400 mono uppercase">Çoxprofilli Uyğunlaşma</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Hansı Bizneslər Üçün Uyğundur?</h2>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs font-mono-code">
-                    <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Çeki Bölmə (Split)</span><span class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300">İxtiyari Kalkulyator: Nağd + Kart</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300">AZN / % Endirim</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300">Oflayn İşləmə</span>
+                <div class="flex flex-wrap gap-2 bg-black/60 p-1.5 rounded-xl border border-white/10">
+                    <button onclick="setSector('horeca')" id="sec-btn-horeca" class="sec-btn px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-500 text-black transition">Restoran & Kafe</button>
+                    <button onclick="setSector('retail')" id="sec-btn-retail" class="sec-btn px-4 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">Market & Mağaza</button>
+                    <button onclick="setSector('service')" id="sec-btn-service" class="sec-btn px-4 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">Salon & Servis</button>
                 </div>
             </div>
 
-            <!-- Card 2 (5 cols) -->
-            <div class="bento-card md:col-span-5 p-7 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-lg mb-5">
-                        <i class="fas fa-boxes-stacked"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2.5">Canlı Anbar & Maya Dəyəri</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        Hər satılan kofe və ya yeməyin tərkibindəki xammal anbardan qramla avtomatik silinir. Kritik azalma olduqda sistem sizə xəbər verir.
-                    </p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 font-mono-code text-xs text-sky-300">
-                    > Satış: 1x Flat White → -18g Espresso, -180ml Süd
-                </div>
-            </div>
-
-            <!-- Card 3 (5 cols) -->
-            <div class="bento-card md:col-span-5 p-7 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-lg mb-5">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2.5">Rəhbər üçün AI WhatsApp Bot</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        Obyektdə olmasanız belə, hər axşam kassa bağlananda nağd, kart, ləğv edilən çeklər və xalis mənfəət hesabatı birbaşa WhatsApp-ınıza gəlir.
-                    </p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-300">
-                    <i class="fab fa-whatsapp mr-1.5"></i> 24/7 Müştəri Rezervasiya & Sual-Cavab Dəstəyi
-                </div>
-            </div>
-
-            <!-- Big Card 4 (7 cols) -->
-            <div class="bento-card md:col-span-7 p-7 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg mb-5">
-                        <i class="fas fa-shield-halved"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2.5">Sıfır Bulud Asılılığı — 100% Sizin Mülkiyyətiniz</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        Standart proqramlar kimi hər il yüzlərlə manat icarə haqqı ödəmirsiniz. Sistem bir dəfə obyektinizə qurulur, bazanız öz serverinizdə saxlanılır və internet kəsilsə belə kassa fasiləsiz işləyir.
-                    </p>
-                </div>
-                <div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                        <div class="font-extrabold text-white text-base">0 ₼</div>
-                        <div class="text-[11px] text-zinc-500">Aylıq Məcburi Ödəniş</div>
-                    </div>
-                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                        <div class="font-extrabold text-emerald-400 text-base">100%</div>
-                        <div class="text-[11px] text-zinc-500">Oflayn Dayanıqlıq</div>
-                    </div>
-                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                        <div class="font-extrabold text-sky-400 text-base">Fərdi</div>
-                        <div class="text-[11px] text-zinc-500">Biznesə Uyğun Kod</div>
-                    </div>
-                </div>
-            </div>
+            <div id="sector-content" class="grid md:grid-cols-2 gap-6 pt-6 items-center"></div>
         </div>
     </section>
 
-    <!-- INTERACTIVE SIMULATOR -->
-    <section id="simulator" class="relative z-10 py-16 px-4 max-w-5xl mx-auto">
-        <div class="bento-card p-6 sm:p-10">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-                <div>
-                    <span class="text-sky-400 font-mono-code text-xs uppercase">// İNTERAKTİV SİMULYATOR</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Modulları Canlı Test Edin</h2>
-                </div>
-                <div class="flex gap-2 p-1 rounded-xl bg-black/60 border border-white/10">
-                    <button onclick="setMode('pos')" id="tab-pos" class="mode-btn px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-black transition">POS & QR</button>
-                    <button onclick="setMode('stock')" id="tab-stock" class="mode-btn px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Anbar</button>
-                    <button onclick="setMode('ai')" id="tab-ai" class="mode-btn px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">AI Hesabat</button>
-                </div>
-            </div>
-
-            <div id="sim-screen" class="bg-[#06070a] border border-white/10 rounded-2xl p-5 sm:p-7 min-h-[250px] transition-all"></div>
-        </div>
-    </section>
-
-    <!-- INTERACTIVE SAVINGS CALCULATOR -->
-    <section id="qenaet" class="relative z-10 py-16 px-4 max-w-5xl mx-auto">
-        <div class="bento-card p-6 sm:p-10 border-emerald-500/20">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                    <span class="text-emerald-400 font-mono-code text-xs uppercase">// MALİYYƏ EFFEKTLİLİYİ</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-3">İllik Nə Qədər Qənaət Edirsiniz?</h2>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        Hazır bulud POS və menyu proqramlarına hər ay ödədiyiniz abunə haqqını seçin və öz müstəqil sisteminizə keçdikdə cibinizdə qalan məbləği görün:
+    <!-- INTERACTIVE ROI SAVINGS CALCULATOR -->
+    <section id="roi-calc" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="bento-card rounded-3xl p-6 sm:p-10 border-emerald-500/30">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-xs font-bold text-emerald-400 mono uppercase">Maliyyə Effektivliyi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Aylıq Abunəliyə Qarşı Qənaət Kalkulyatoru</h2>
+                    <p class="text-sm text-zinc-400">
+                        Bulud əsaslı sistemlərə hər ay ödədiyiniz abunəlik haqqını seçin və ADIL.SYS müstəqil arxitekturasına keçdikdə cibinizdə qalacaq xalis məbləği görün:
                     </p>
 
-                    <div class="space-y-3">
-                        <div class="flex justify-between text-sm">
-                            <span class="text-zinc-400">Hazırkı aylıq proqram xərciniz:</span>
-                            <span class="font-bold text-white font-mono-code"><span id="monthly-val">150</span> AZN / ay</span>
+                    <div class="space-y-4 bg-black/50 p-5 rounded-2xl border border-white/10">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-zinc-300">Hazırkı Aylıq Sistem Abunəliyiniz:</span>
+                                <span class="text-emerald-400 mono text-base"><span id="roi-monthly-val">180</span> ₼ / ay</span>
+                            </div>
+                            <input type="range" id="roi-monthly" min="60" max="600" step="10" value="180" oninput="calcROI()" class="w-full cursor-pointer">
                         </div>
-                        <input type="range" id="cost-slider" min="50" max="500" step="10" value="150" class="w-full" oninput="updateSavings()">
-                        <div class="flex justify-between text-[11px] text-zinc-500 font-mono-code">
-                            <span>50 AZN</span>
-                            <span>250 AZN</span>
-                            <span>500 AZN</span>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-zinc-300">Kassa / Filial Sayı:</span>
+                                <span class="text-cyan-400 mono text-base"><span id="roi-branch-val">1</span> Filial</span>
+                            </div>
+                            <input type="range" id="roi-branch" min="1" max="5" step="1" value="1" oninput="calcROI()" class="w-full cursor-pointer">
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-black/60 border border-white/10 rounded-2xl p-6 text-center">
-                    <div class="text-xs text-zinc-400 uppercase tracking-wider mb-2">2 İl Ərzində Saf Qənaətiniz</div>
-                    <div class="text-4xl sm:text-5xl font-extrabold text-emerald-400 font-mono-code mb-2">
-                        <span id="saved-total">3,600</span> ₼
+                <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+                    <div class="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                        <div class="text-xs text-emerald-300 font-bold">1 İllik Xalis Qənaətiniz</div>
+                        <div id="roi-1yr" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 mono mt-2">2,160 ₼</div>
+                        <p class="text-[11px] text-zinc-400 mt-2">Sistem öz dəyərini ilk aylardan tam çıxarır.</p>
                     </div>
-                    <p class="text-xs text-zinc-400 mb-6">Bu məbləğ aylıq icarə haqqı kimi kənar şirkətlərə yox, <strong>öz biznesinizin inkişafına</strong> qalır.</p>
-                    <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20ayl%C4%B1q%20abun%C9%99liksiz%20öz%20sistemimizi%20qurmaq%20%C3%BC%C3%A7%C3%BCn%20t%C9%99klif%20almaq%20ist%C9%99yir%C9%99m." target="_blank"
-                       class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition">
-                        <i class="fab fa-whatsapp text-base"></i> Obyektim Üçün Hesabla
-                    </a>
+                    <div class="p-6 rounded-2xl bg-cyan-500/10 border border-cyan-500/30">
+                        <div class="text-xs text-cyan-300 font-bold">3 İllik Ümumi Qənaət</div>
+                        <div id="roi-3yr" class="text-3xl sm:text-4xl font-extrabold text-cyan-400 mono mt-2">6,480 ₼</div>
+                        <p class="text-[11px] text-zinc-400 mt-2">Heç bir gizli komissiya və məcburi yeniləmə yoxdur.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3 STEPS PROCESS -->
-    <section id="proses" class="relative z-10 py-16 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <span class="text-zinc-500 font-mono-code text-xs uppercase">// İŞ PROSESİ</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">3 Addımda Rəqəmsal Keçid</h2>
+    <!-- 3-STEP DEPLOYMENT ROADMAP -->
+    <section id="roadmap" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold text-emerald-400 mono uppercase">Sürətli İnteqrasiya</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">3 Günə Tam İşlək Təhvil</h2>
         </div>
 
         <div class="grid md:grid-cols-3 gap-5">
-            <div class="bento-card p-6">
-                <div class="text-xs font-mono-code text-emerald-400 mb-3">01 / AUDİT & DEMO</div>
-                <h3 class="text-lg font-bold mb-2">Yerində Baxış və Analiz</h3>
-                <p class="text-zinc-400 text-sm">Bakı daxilində obyektinizə yaxınlaşırıq, masa sayını, mətbəx axınını və printerləri analiz edib canlı demo göstəririk.</p>
+            <div class="bento-card rounded-3xl p-6">
+                <span class="text-xs font-extrabold mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400">1-Cİ GÜN</span>
+                <h3 class="text-lg font-extrabold mt-4">Obyekt Auditi & Menyu Yüklənməsi</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                    Bakı daxilində obyektinizə yaxınlaşırıq, masa xəritəsi, menyu qiymətləri, anbar resepturası və satıcı rolları sistemə daxil edilir.
+                </p>
             </div>
-            <div class="bento-card p-6">
-                <div class="text-xs font-mono-code text-sky-400 mb-3">02 / QURAŞDIRMA</div>
-                <h3 class="text-lg font-bold mb-2">Fərdi Uyğunlaşdırma</h3>
-                <p class="text-zinc-400 text-sm">Menyunuz, reseptləriniz, işçi rolları və WhatsApp botunuz 24-48 saat ərzində tam hazır vəziyyətə gətirilir.</p>
+            <div class="bento-card rounded-3xl p-6">
+                <span class="text-xs font-extrabold mono px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400">2-Cİ GÜN</span>
+                <h3 class="text-lg font-extrabold mt-4">Avadanlıq & QR Stiker Quraşdırılması</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                    Termal qəbz printerləri (ESC/POS), lokal şəbəkə, masa üzəri QR kodlar və WhatsApp hesabat botu bir-birinə bağlanır.
+                </p>
             </div>
-            <div class="bento-card p-6">
-                <div class="text-xs font-mono-code text-purple-400 mb-3">03 / TƏHVİL & DƏSTƏK</div>
-                <h3 class="text-lg font-bold mb-2">Komanda Təlimi</h3>
-                <p class="text-zinc-400 text-sm">Ofisiant və kassirlərə 15 dəqiqəlik praktik təlim keçirilir və sistem 100% sizin nəzarətinizə təhvil verilir.</p>
+            <div class="bento-card rounded-3xl p-6">
+                <span class="text-xs font-extrabold mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-400">3-CÜ GÜN</span>
+                <h3 class="text-lg font-extrabold mt-4">Personal Təlimi & Canlı Start</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                    Kassir və ofisiantlara 20 dəqiqəlik praktik təlim keçirilir, canlı satışa start verilir və 7/24 texniki dəstək aktivləşir.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER CTA -->
-    <footer class="relative z-10 pt-12 pb-28 px-4 border-t border-white/10">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Biznesinizi Növbəti Səviyyəyə Daşıyın</h2>
-            <p class="text-zinc-400 text-sm sm:text-base mb-8">
-                Heç bir öhdəlik olmadan zəng edin və ya WhatsApp-da yazın — obyektiniz üçün ən optimal texniki həlli birlikdə quraq.
-            </p>
-            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20avtomatla%C5%9Fd%C4%B1rma%20sisteml%C9%99ri%20haqq%C4%B1nda%20dan%C4%B1%C5%9Fmaq%20ist%C9%99yir%C9%99m." target="_blank"
-               class="cta-primary inline-flex items-center gap-3 text-black font-extrabold px-8 py-4 rounded-2xl text-base">
-                <i class="fab fa-whatsapp text-2xl"></i>
-                <span>+994 55 944 71 61 — Birbaşa Yaz</span>
-            </a>
-            <div class="mt-10 text-xs text-zinc-600 font-mono-code">
-                © 2026 ADİL.SYS — Proqram Mühəndisi & Biznes Avtomatlaşdırma Memarı | Bakı
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 mt-12 py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="font-extrabold text-xl">ADIL<span class="text-emerald-400">.SYS</span> — Biznes Avtomatlaşdırma Mühəndisliyi</div>
+            <p class="text-xs text-zinc-400">Bakı, Azərbaycan • POS Sistemləri • QR Menyu • Anbar Uçotu • WhatsApp & Telegram AI Botları</p>
+            <div class="flex justify-center gap-4 pt-2">
+                <a href="https://wa.me/994559447161" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs">
+                    <i class="fab fa-whatsapp mr-1.5"></i> +994 55 944 71 61
+                </a>
+                <a href="restoran-demo.html" class="px-5 py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs">
+                    Canlı POS Demo
+                </a>
             </div>
         </div>
     </footer>
 
-    <!-- Mobile Bottom Floating Action Bar -->
-    <div class="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
-        <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20canl%C4%B1%20demo%20v%C9%99%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank"
-           class="cta-primary w-full py-3.5 rounded-2xl text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-2xl">
-            <i class="fab fa-whatsapp text-lg"></i> WhatsApp ilə Əlaqə (+994 55 944 71 61)
-        </a>
-    </div>
-
     <script>
-        // Mouse spotlight effect on Bento cards
-        document.querySelectorAll('.bento-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-            });
-        });
-
-        // Simulator Tabs
-        const screens = {
-            pos: `
-                <div class="flex flex-wrap justify-between items-center gap-2 pb-4 mb-5 border-b border-white/10">
-                    <span class="text-xs font-mono-code text-emerald-400">● MASA XƏRİTƏSİ & QR SİFARİŞ AXINI</span>
-                    <span class="text-[11px] font-mono-code text-zinc-500">Printer: 192.168.1.94:9100 [HAZIR]</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-                        <div class="text-[11px] text-zinc-400">Masa 01 • Açıq</div>
-                        <div class="text-lg font-extrabold text-emerald-400 mt-1">64.50 ₼</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">4 Qonaq • QR Aktiv</div>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
-                        <div class="text-[11px] text-zinc-500">Masa 02 • Boş</div>
-                        <div class="text-lg font-extrabold text-zinc-300 mt-1">0.00 ₼</div>
-                        <div class="text-[11px] text-zinc-500 mt-1">Gözləmədə</div>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
-                        <div class="text-[11px] text-zinc-400">Masa 03 • Bölünüb</div>
-                        <div class="text-lg font-extrabold text-amber-400 mt-1">128.00 ₼</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">2 ayrı çek</div>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30">
-                        <div class="text-[11px] text-zinc-400">VIP Kabinet</div>
-                        <div class="text-lg font-extrabold text-sky-400 mt-1">245.00 ₼</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">10% Daimi Endirim</div>
-                    </div>
-                </div>
-                <div class="text-xs text-zinc-400 bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
-                    <i class="fas fa-bolt text-emerald-400 mr-1.5"></i> Masa bağlanan kimi həmin masanın QR sessiyası avtomatik sıfırlanır və kənar müdaxilə bloklanır.
-                </div>
-            `,
-            stock: `
-                <div class="flex flex-wrap justify-between items-center gap-2 pb-4 mb-5 border-b border-white/10">
-                    <span class="text-xs font-mono-code text-sky-400">● RESEPT ƏSASLI CANLI STOK UÇOTU</span>
-                    <span class="text-[11px] font-mono-code text-zinc-500">Anbar Sinxronizasiyası: Aktiv</span>
-                </div>
-                <div class="space-y-3 mb-5 text-xs sm:text-sm">
-                    <div class="flex justify-between items-center p-3 rounded-xl bg-white/[0.02] border border-white/10">
-                        <span>Specialty Espresso Blend (100% Arabica)</span>
-                        <span class="font-mono-code font-bold text-emerald-400">18.4 kq</span>
-                    </div>
-                    <div class="flex justify-between items-center p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
-                        <span>Barista Süd 3.2% (Kritik Limit: 5L)</span>
-                        <span class="font-mono-code font-bold text-rose-400">3.5 L — Sifariş Lazımdır!</span>
-                    </div>
-                    <div class="flex justify-between items-center p-3 rounded-xl bg-white/[0.02] border border-white/10">
-                        <span>Gündəlik Maya Dəyəri / Saf Mənfəət Nisbəti</span>
-                        <span class="font-mono-code font-bold text-sky-400">28% Maya / 72% Mənfəət</span>
-                    </div>
-                </div>
-                <div class="text-xs text-zinc-400 bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
-                    <i class="fas fa-check-circle text-sky-400 mr-1.5"></i> İtki və gizli silinmələrin qarşısını almaq üçün hər admin əməliyyatı şifrə ilə loqlanır.
-                </div>
-            `,
-            ai: `
-                <div class="flex flex-wrap justify-between items-center gap-2 pb-4 mb-5 border-b border-white/10">
-                    <span class="text-xs font-mono-code text-purple-400">● WHATSAPP / TELEGRAM RƏHBƏR HESABATI</span>
-                    <span class="text-[11px] font-mono-code text-zinc-500">Avto-Hesabat: 23:59</span>
-                </div>
-                <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/25 font-mono-code text-xs sm:text-sm text-zinc-200 space-y-2 mb-4">
-                    <div class="text-emerald-400 font-bold">✅ GÜN SONU KASSA BAĞLANIŞI</div>
-                    <div>• Ümumi Dövriyyə: <strong>1,645.00 ₼</strong></div>
-                    <div>• Nağd: 685.00 ₼ | Terminal (Kart): 960.00 ₼</div>
-                    <div>• Xalis Qazanc (Maya çıxıldıqdan sonra): <strong class="text-emerald-400">712.40 ₼</strong></div>
-                    <div class="text-amber-300">⚠️ Sabah alınmalı: 15L Süd, 2 kq Şəkər, 1 qutu Salfet</div>
-                </div>
-                <div class="text-xs text-zinc-400 bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
-                    <i class="fas fa-robot text-purple-400 mr-1.5"></i> Eyni AI bot müştərilərin WhatsApp mesajlarını da cavablayıb masa rezervasiyası qəbul edir.
-                </div>
-            `
+        const sectorsData = {
+            horeca: {
+                title: "Restoran, Kafe, Pub və Lounge Obyektləri",
+                desc: "İnteraktiv masa xəritəsi, qonaq sayı limiti ilə QR masa menyusu, mətbəx/bar printerlərinə avtomatik bölünən çeklər, məhsul üzrə hesab bölmə və ixtiyari Nağd+Kart kalkulyatoru.",
+                bullets: [
+                    "Masa bağlandıqda QR sessiyanın avtomatik sıfırlanması",
+                    "Hər qəhvə və yeməkdə anbar qramajının avtomatik azalması",
+                    "10% Servis haqqı və Takeaway (Al-Apar) rejimi"
+                ]
+            },
+            retail: {
+                title: "Market, Geyim, Şərab Evi və Ticarət Mağazaları",
+                desc: "Sürətli barkod oxuma, təchizatçı və maya dəyəri uçotu, qismən borc/nisyə izləmə və iki fərqli ödəniş üsulunun (kart + nağd) tək çekdə birləşdirilməsi.",
+                bullets: [
+                    "Barkod skaner və 58mm/80mm termal printer dəstəyi",
+                    "Satıcı üzrə günlük dövriyyə və endirim nəzarəti",
+                    "İnternet kəsildikdə belə fasiləsiz kassa satışı"
+                ]
+            },
+            service: {
+                title: "Gözəllik Salonları, Avtoservis və Klinikalar",
+                desc: "WhatsApp üzərindən avtomatik müştəri yazılması və xatırlatma botu, usta/mütəxəssis üzrə faiz hesablanması və sərf olunan materialların anbar nəzarəti.",
+                bullets: [
+                    "WhatsApp AI bot ilə 24/7 avtomatik növbə və cavablandırma",
+                    "Hər xidmət üzrə ustanın xalis payının avtomatik hesablanması",
+                    "Müştəri tarixçəsi və təkrar ziyarət bildirişləri"
+                ]
+            }
         };
 
-        function setMode(mode) {
-            document.getElementById('sim-screen').innerHTML = screens[mode];
-            document.querySelectorAll('.mode-btn').forEach(b => {
-                b.classList.remove('bg-emerald-500', 'text-black', 'font-bold');
-                b.classList.add('text-zinc-400', 'font-semibold');
+        function setSector(key) {
+            ['horeca', 'retail', 'service'].forEach(k => {
+                const btn = document.getElementById('sec-btn-' + k);
+                btn.classList.remove('bg-emerald-500', 'text-black', 'font-extrabold');
+                btn.classList.add('text-zinc-400', 'font-bold');
             });
-            const active = document.getElementById('tab-' + mode);
-            active.classList.remove('text-zinc-400', 'font-semibold');
-            active.classList.add('bg-emerald-500', 'text-black', 'font-bold');
+            const active = document.getElementById('sec-btn-' + key);
+            active.classList.remove('text-zinc-400', 'font-bold');
+            active.classList.add('bg-emerald-500', 'text-black', 'font-extrabold');
+
+            const d = sectorsData[key];
+            document.getElementById('sector-content').innerHTML = `
+                <div class="space-y-4">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">${d.title}</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">${d.desc}</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-zinc-200">
+                        ${d.bullets.map(b => `<li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> ${b}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl bg-black/60 border border-white/10 space-y-3">
+                    <div class="text-xs mono text-emerald-400 font-bold">● SİSTEM TƏMİNATI</div>
+                    <div class="text-sm font-bold">Sizin biznes prosesinizə uyğun xüsusi modullar 3 gün ərzində hazırlanır və obyektinizdə quraşdırılır.</div>
+                    <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20${encodeURIComponent(d.title)}%20%C3%BC%C3%A7%C3%BCn%20sistem%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs mt-2">
+                        <i class="fab fa-whatsapp"></i> Bu Sahə Üzrə Qiymət Al
+                    </a>
+                </div>
+            `;
         }
 
-        function updateSavings() {
-            const monthly = parseInt(document.getElementById('cost-slider').value);
-            document.getElementById('monthly-val').innerText = monthly;
-            document.getElementById('saved-total').innerText = (monthly * 24).toLocaleString('en-US');
+        function calcROI() {
+            const monthly = parseInt(document.getElementById('roi-monthly').value);
+            const branches = parseInt(document.getElementById('roi-branch').value);
+            document.getElementById('roi-monthly-val').innerText = monthly;
+            document.getElementById('roi-branch-val').innerText = branches;
+            const yr1 = monthly * branches * 12;
+            const yr3 = yr1 * 3;
+            document.getElementById('roi-1yr').innerText = yr1.toLocaleString() + " ₼";
+            document.getElementById('roi-3yr').innerText = yr3.toLocaleString() + " ₼";
         }
 
-        setMode('pos');
+        setSector('horeca');
+        calcROI();
     </script>
 </body>
 </html>
