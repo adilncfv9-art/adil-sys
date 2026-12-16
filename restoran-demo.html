@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MORECUP POS & QR — Canlı Restoran İdarəetmə Sistemi</title>
+    <title>ADIL.SYS POS & QR — İxtiyari Hibrid Ödəniş və Çek Bölmə Sistemi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #06080d; color: #f8fafc; }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        .glass { background: rgba(17, 21, 31, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+        .glass { background: rgba(17, 21, 31, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
         .receipt-paper {
             background: #fdfdfd;
             color: #111827;
             font-family: 'JetBrains Mono', monospace;
             box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+        }
+        .active-field {
+            box-shadow: 0 0 0 2px #10b981;
+            background-color: rgba(16, 185, 129, 0.08) !important;
         }
     </style>
 </head>
@@ -33,24 +37,24 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>RESTORAN & KAFE <span class="text-emerald-400">POS OS</span></span>
                     </div>
-                    <div class="text-[11px] text-zinc-400 hidden sm:block">Orijinal Sistem Müəllifi: Adil (+994 55 944 71 61)</div>
+                    <div class="text-[11px] text-zinc-400 hidden sm:block">Müəllif: Adil (+994 55 944 71 61)</div>
                 </div>
             </div>
 
             <!-- Role Tabs -->
             <div class="flex bg-black/60 p-1 rounded-xl border border-white/10">
-                <button onclick="switchRole('guest')" id="role-guest" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-black transition">
+                <button onclick="switchRole('pos')" id="role-pos" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-black transition">
+                    <i class="fas fa-calculator mr-1"></i> Kassa & Kalkulyator
+                </button>
+                <button onclick="switchRole('guest')" id="role-guest" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
                     <i class="fas fa-qrcode mr-1"></i> Qonaq QR (Masa #4)
                 </button>
-                <button onclick="switchRole('pos')" id="role-pos" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
-                    <i class="fas fa-cash-register mr-1"></i> Kassa & Çek Bölmə
-                </button>
                 <button onclick="switchRole('admin')" id="role-admin" class="role-btn px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
-                    <i class="fas fa-chart-line mr-1"></i> Anbar & Kassa Hesabatı
+                    <i class="fas fa-chart-line mr-1"></i> Anbar & Hesabat
                 </button>
             </div>
 
-            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20restoran%20POS%20v%C9%99%20QR%20sisteminin%20demosuna%20baxd%C4%B1m%2C%20%C3%B6z%20obyektim%20%C3%BC%C3%A7%C3%BCn%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
+            <a href="https://wa.me/994559447161?text=Salam%20Adil%2C%20POS%20v%C9%99%20hibrid%20kassa%20kalkulyator%20demosuna%20baxd%C4%B1m%2C%20%C3%B6z%20obyektim%20%C3%BC%C3%A7%C3%BCn%20qura%C5%9Fd%C4%B1rmaq%20ist%C9%99yir%C9%99m." target="_blank"
                class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
                 <i class="fab fa-whatsapp text-sm"></i> Sifariş Et
             </a>
@@ -66,13 +70,157 @@
     <!-- MAIN CONTENT -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
 
-        <!-- 1. GUEST QR MENU VIEW -->
-        <section id="view-guest" class="space-y-6">
+        <!-- 1. CASHIER / POS & FLEXIBLE CALCULATOR PAYMENT VIEW -->
+        <section id="view-pos" class="space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Left: Tables Map & Active Order Items -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="glass rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 class="font-extrabold text-base">İnteraktiv Masa Xəritəsi</h2>
+                            <span class="text-[11px] mono text-emerald-400">● ESC/POS: 192.168.1.94</span>
+                        </div>
+                        <div id="tables-grid" class="grid grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-4 space-y-3">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
+                            <div>
+                                <span class="text-[11px] text-zinc-400">Seçilmiş Masa</span>
+                                <h3 id="pos-table-title" class="text-lg font-extrabold text-emerald-400">Masa #04</h3>
+                            </div>
+                            <button onclick="openReceiptModal('preview')" class="px-3 py-1.5 rounded-lg bg-white/10 text-zinc-200 border border-white/15 text-xs font-bold hover:bg-white/20 transition">
+                                <i class="fas fa-print mr-1"></i> Ön Çek
+                            </button>
+                        </div>
+
+                        <div id="pos-order-list" class="space-y-1.5 text-xs max-h-44 overflow-y-auto"></div>
+
+                        <!-- Split Check & Discount -->
+                        <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[11px] font-bold text-amber-400 uppercase"><i class="fas fa-scissors mr-1"></i> Çeki Bölmək & Endirim</span>
+                                <span class="text-xs mono text-zinc-300">Açıq Borc: <strong id="remaining-balance" class="text-white text-sm">0.00</strong> ₼</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] text-zinc-400 block mb-1">Endirim (%):</label>
+                                    <input type="number" id="discount-input" value="0" min="0" max="100" oninput="renderPOS()"
+                                           class="w-full bg-zinc-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold mono">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-zinc-400 block mb-1">Nəfər sayına böl:</label>
+                                    <div class="flex gap-1">
+                                        <input type="number" id="split-input" value="1" min="1" max="12" oninput="renderPOS()"
+                                               class="w-full bg-zinc-900 border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold mono">
+                                        <button onclick="loadOneSplitShare()" class="px-2 py-1.5 rounded-lg bg-amber-500 text-black font-extrabold text-[10px] whitespace-nowrap hover:bg-amber-400 transition">
+                                            1 Payı Seç
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-[11px] text-zinc-400 pt-1">
+                                <span>1 Nəfərin payı (<span id="split-count-label">1</span> nəfər):</span>
+                                <span class="font-bold text-amber-400 mono"><span id="per-person-total">0.00</span> ₼</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Custom Amount Hybrid Calculator (Cash + Card) -->
+                <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4 border-emerald-500/30">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-3">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider"><i class="fas fa-calculator mr-1.5"></i>İxtiyari Hibrid Ödəniş Kalkulyatoru</span>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">İstənilən məbləği Kart və ya Nağd xanasına yazın — qalıq avtomatik hesablanır.</p>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 text-xs">
+                            <input type="checkbox" id="auto-balance-toggle" checked class="accent-emerald-500 w-3.5 h-3.5">
+                            <span class="font-semibold text-zinc-200">Qalığı Avto-Tamamla</span>
+                        </label>
+                    </div>
+
+                    <!-- Dual Input Fields (Select Active Field for Numpad) -->
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div onclick="setActiveField('cash')" id="box-cash" class="cursor-pointer p-3.5 rounded-xl bg-zinc-950 border border-emerald-500/40 transition active-field">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-emerald-400"><i class="fas fa-money-bill-wave mr-1"></i> NAĞD MƏBLƏĞ (₼)</span>
+                                <button onclick="event.stopPropagation(); setFullTo('cash')" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold hover:bg-emerald-500/30">Hamısı Nağd</button>
+                            </div>
+                            <input type="number" step="0.01" min="0" id="pay-cash-input" value="0.00"
+                                   onfocus="setActiveField('cash')" oninput="handleManualInput('cash')"
+                                   class="w-full bg-transparent text-2xl font-extrabold mono text-emerald-400 focus:outline-none">
+                        </div>
+
+                        <div onclick="setActiveField('card')" id="box-card" class="cursor-pointer p-3.5 rounded-xl bg-zinc-950 border border-sky-500/40 transition">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-sky-400"><i class="fas fa-credit-card mr-1"></i> KART / POS (₼)</span>
+                                <button onclick="event.stopPropagation(); setFullTo('card')" class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded font-bold hover:bg-sky-500/30">Hamısı Kart</button>
+                            </div>
+                            <input type="number" step="0.01" min="0" id="pay-card-input" value="0.00"
+                                   onfocus="setActiveField('card')" oninput="handleManualInput('card')"
+                                   class="w-full bg-transparent text-2xl font-extrabold mono text-sky-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Touch Numpad & Quick Cash Denominations -->
+                    <div class="grid grid-cols-12 gap-3 bg-black/50 p-3.5 rounded-xl border border-white/10">
+                        <!-- Numpad (8 cols) -->
+                        <div class="col-span-8 grid grid-cols-3 gap-2 mono font-extrabold text-base">
+                            <button onclick="numpadPress('7')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">7</button>
+                            <button onclick="numpadPress('8')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">8</button>
+                            <button onclick="numpadPress('9')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">9</button>
+                            <button onclick="numpadPress('4')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">4</button>
+                            <button onclick="numpadPress('5')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">5</button>
+                            <button onclick="numpadPress('6')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">6</button>
+                            <button onclick="numpadPress('1')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">1</button>
+                            <button onclick="numpadPress('2')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">2</button>
+                            <button onclick="numpadPress('3')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">3</button>
+                            <button onclick="numpadPress('.')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">.</button>
+                            <button onclick="numpadPress('0')" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">0</button>
+                            <button onclick="numpadClear()" class="py-3 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 transition">C</button>
+                        </div>
+
+                        <!-- Quick Bills & Balance Helpers (4 cols) -->
+                        <div class="col-span-4 flex flex-col gap-2 mono font-bold text-xs">
+                            <button onclick="addQuickAmount(5)" class="flex-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/25 transition">+5 ₼</button>
+                            <button onclick="addQuickAmount(10)" class="flex-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/25 transition">+10 ₼</button>
+                            <button onclick="addQuickAmount(20)" class="flex-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/25 transition">+20 ₼</button>
+                            <button onclick="addQuickAmount(50)" class="flex-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/25 transition">+50 ₼</button>
+                            <button onclick="fillRemainingToActive()" class="flex-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition">Qalığı Yaz</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Calculation Summary Bar -->
+                    <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-zinc-400">Masa Borcu:</span>
+                            <span class="mono font-bold text-white"><span id="calc-bill-total">0.00</span> ₼</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-400">Daxil Edilən (Nağd + Kart):</span>
+                            <span id="payment-status-label" class="mono font-extrabold text-emerald-400">0.00 ₼</span>
+                        </div>
+                        <div class="flex justify-between pt-1.5 border-t border-white/10 text-sm">
+                            <span id="change-title-label" class="font-bold text-zinc-200">Qaytarım / Qalan Borc:</span>
+                            <span id="change-due-label" class="mono font-extrabold text-zinc-300">0.00 ₼</span>
+                        </div>
+                    </div>
+
+                    <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-xl">
+                        <i class="fas fa-receipt"></i> Ödənişi Yekunlaşdır və Çeki Çap Et
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GUEST QR MENU VIEW -->
+        <section id="view-guest" class="hidden space-y-6">
             <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-emerald-500/30">
                 <div>
                     <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold mono">MASA #04 • QR SESSİYA AKTİVDİR</span>
                     <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Xoş gəlmisiniz! Sifarişinizi seçin</h1>
-                    <p class="text-xs text-zinc-400 mt-1">Sifariş verdikdən sonra "Kassa & Çek Bölmə" sekmesine keçib hesabı bölmə və nağd/kart ödənişini test edə bilərsiniz.</p>
+                    <p class="text-xs text-zinc-400 mt-1">Buradan sifariş əlavə edib "Kassa & Kalkulyator" sekmesinde istənilən məbləği kart/nağd bölərək ödənişi test edə bilərsiniz.</p>
                 </div>
                 <div class="flex gap-2 flex-wrap">
                     <button onclick="filterCat('all')" class="cat-btn bg-white text-black font-bold text-xs px-3 py-1.5 rounded-lg">Hamısı</button>
@@ -100,103 +248,7 @@
                             <i class="fas fa-paper-plane"></i> Sifarişi Mətbəxə Göndər
                         </button>
                         <button onclick="switchRole('pos')" class="w-full py-2.5 rounded-xl bg-sky-500/20 border border-sky-500/30 hover:bg-sky-500/30 text-sky-300 font-bold text-xs transition">
-                            Kassaya Keç (Çeki Böl & Ödə) →
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. CASHIER / POS & SPLIT PAYMENT VIEW -->
-        <section id="view-pos" class="hidden space-y-6">
-            <div class="grid lg:grid-cols-12 gap-6">
-                <!-- Tables Map -->
-                <div class="lg:col-span-6 glass rounded-2xl p-5">
-                    <div class="flex justify-between items-center mb-4">
-                        <h2 class="font-extrabold text-lg">İnteraktiv Masa Xəritəsi</h2>
-                        <span class="text-xs mono text-emerald-400">● ESC/POS Printer: 192.168.1.94</span>
-                    </div>
-                    <div id="tables-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-                </div>
-
-                <!-- Active Table Checkout, Split & Hybrid Payment -->
-                <div class="lg:col-span-6 glass rounded-2xl p-5 space-y-4 border-emerald-500/20">
-                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                        <div>
-                            <span class="text-xs text-zinc-400">Aktiv Kassa Çeki</span>
-                            <h3 id="pos-table-title" class="text-xl font-extrabold text-emerald-400">Masa #04</h3>
-                        </div>
-                        <button onclick="openReceiptModal('preview')" class="px-3 py-2 rounded-xl bg-white/10 text-zinc-200 border border-white/15 text-xs font-bold hover:bg-white/20 transition">
-                            <i class="fas fa-print mr-1"></i> Ön Çek Baxışı
-                        </button>
-                    </div>
-
-                    <!-- Order Items -->
-                    <div id="pos-order-list" class="space-y-2 text-sm max-h-44 overflow-y-auto"></div>
-
-                    <!-- Split Check & Discount Box -->
-                    <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-amber-400 uppercase"><i class="fas fa-scissors mr-1"></i> Çeki Bölmək & Endirim</span>
-                            <span class="text-[11px] text-zinc-400 mono">Qalıq borc: <strong id="remaining-balance" class="text-white">0.00</strong> ₼</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-[11px] text-zinc-400 block mb-1">Endirim (%):</label>
-                                <input type="number" id="discount-input" value="0" min="0" max="100" oninput="renderPOS()"
-                                       class="w-full bg-zinc-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold mono">
-                            </div>
-                            <div>
-                                <label class="text-[11px] text-zinc-400 block mb-1">Nəfər sayına böl:</label>
-                                <div class="flex gap-1">
-                                    <input type="number" id="split-input" value="1" min="1" max="12" oninput="renderPOS()"
-                                           class="w-full bg-zinc-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold mono">
-                                    <button onclick="payOneSplitShare()" title="1 nəfərin payını ayrıca bağla"
-                                            class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-black font-extrabold text-[11px] whitespace-nowrap hover:bg-amber-400 transition">
-                                        1 Payı Bağla
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex justify-between items-center text-xs bg-white/[0.03] px-3 py-2 rounded-lg">
-                            <span class="text-zinc-300">1 Nəfərə düşən məbləğ (<span id="split-count-label">1</span> nəfər):</span>
-                            <span class="font-extrabold text-amber-400 mono text-sm"><span id="per-person-total">0.00</span> ₼</span>
-                        </div>
-                    </div>
-
-                    <!-- Hybrid / Split Payment (Cash + Card) -->
-                    <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-3">
-                        <div class="flex flex-wrap justify-between items-center gap-2">
-                            <span class="text-xs font-extrabold text-emerald-400 uppercase"><i class="fas fa-wallet mr-1"></i> Ödəniş Növü (Nağd / Kart / Qarışıq)</span>
-                            <div class="flex gap-1.5">
-                                <button onclick="fillFullCash()" class="px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold">Tam Nağd</button>
-                                <button onclick="fillFullCard()" class="px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-[11px] font-bold">Tam Kart</button>
-                                <button onclick="fillHalfHalf()" class="px-2 py-1 rounded bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[11px] font-bold">50/50 Yarı-Yarı</button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-[11px] text-zinc-300 block mb-1"><i class="fas fa-money-bill-wave text-emerald-400 mr-1"></i>Nağd Ödəniş (₼):</label>
-                                <input type="number" step="0.01" min="0" id="pay-cash-input" value="0" oninput="recalcPayment()"
-                                       class="w-full bg-zinc-950 border border-emerald-500/40 rounded-lg px-3 py-2 text-sm font-extrabold mono text-emerald-400">
-                            </div>
-                            <div>
-                                <label class="text-[11px] text-zinc-300 block mb-1"><i class="fas fa-credit-card text-sky-400 mr-1"></i>Kart / Terminal (₼):</label>
-                                <input type="number" step="0.01" min="0" id="pay-card-input" value="0" oninput="recalcPayment()"
-                                       class="w-full bg-zinc-950 border border-sky-500/40 rounded-lg px-3 py-2 text-sm font-extrabold mono text-sky-400">
-                            </div>
-                        </div>
-
-                        <div class="flex justify-between items-center text-xs pt-1 border-t border-white/10">
-                            <span id="payment-status-label" class="text-zinc-400">Ödənilən cəmi: 0.00 ₼</span>
-                            <span id="change-due-label" class="font-bold mono text-zinc-300">Qalıq / Qaytarım: 0.00 ₼</span>
-                        </div>
-
-                        <button onclick="processPayment()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg">
-                            <i class="fas fa-check-double"></i> Ödənişi Təsdiqlə və Qəbz Çap Et
+                            Kassaya Keç (Kalkulyator & Ödəniş) →
                         </button>
                     </div>
                 </div>
@@ -278,6 +330,8 @@
         };
 
         let selectedTableId = 4;
+        let activeField = 'cash'; // 'cash' or 'card'
+        let numBuffer = '';
         let dailyCash = 620.50;
         let dailyCard = 800.00;
         let currentRemaining = 0;
@@ -305,6 +359,62 @@
             if (role === 'guest') renderCart();
             if (role === 'pos') renderPOS();
             if (role === 'admin') renderAdmin();
+        }
+
+        function setActiveField(field) {
+            activeField = field;
+            numBuffer = '';
+            document.getElementById('box-cash').classList.toggle('active-field', field === 'cash');
+            document.getElementById('box-card').classList.toggle('active-field', field === 'card');
+        }
+
+        function handleManualInput(sourceField) {
+            const autoBalance = document.getElementById('auto-balance-toggle').checked;
+            const val = parseFloat(document.getElementById('pay-' + sourceField + '-input').value) || 0;
+            if (autoBalance && currentRemaining > 0) {
+                const otherField = sourceField === 'cash' ? 'card' : 'cash';
+                const rest = Math.max(0, +(currentRemaining - val).toFixed(2));
+                document.getElementById('pay-' + otherField + '-input').value = rest.toFixed(2);
+            }
+            recalcPayment();
+        }
+
+        function numpadPress(char) {
+            if (char === '.' && numBuffer.includes('.')) return;
+            numBuffer += char;
+            const numeric = parseFloat(numBuffer) || 0;
+            document.getElementById('pay-' + activeField + '-input').value = numeric;
+            handleManualInput(activeField);
+        }
+
+        function numpadClear() {
+            numBuffer = '';
+            document.getElementById('pay-' + activeField + '-input').value = "0.00";
+            handleManualInput(activeField);
+        }
+
+        function addQuickAmount(amt) {
+            numBuffer = '';
+            const el = document.getElementById('pay-' + activeField + '-input');
+            const cur = parseFloat(el.value) || 0;
+            el.value = (cur + amt).toFixed(2);
+            handleManualInput(activeField);
+        }
+
+        function setFullTo(field) {
+            setActiveField(field);
+            document.getElementById('pay-cash-input').value = field === 'cash' ? currentRemaining.toFixed(2) : "0.00";
+            document.getElementById('pay-card-input').value = field === 'card' ? currentRemaining.toFixed(2) : "0.00";
+            recalcPayment();
+        }
+
+        function fillRemainingToActive() {
+            numBuffer = '';
+            const otherField = activeField === 'cash' ? 'card' : 'cash';
+            const otherVal = parseFloat(document.getElementById('pay-' + otherField + '-input').value) || 0;
+            const needed = Math.max(0, +(currentRemaining - otherVal).toFixed(2));
+            document.getElementById('pay-' + activeField + '-input').value = needed.toFixed(2);
+            recalcPayment();
         }
 
         function renderMenu(cat = 'all') {
@@ -377,13 +487,13 @@
                 const sum = Math.max(0, t.items.reduce((acc, i) => acc + i.price * i.qty, 0) - t.paidAmount);
                 const isSelected = t.id === selectedTableId;
                 return `
-                    <div onclick="selectTable(${t.id})" class="cursor-pointer p-4 rounded-2xl border transition ${isSelected ? 'border-emerald-400 bg-emerald-500/15' : t.status === 'occupied' ? 'border-amber-500/30 bg-amber-500/5' : 'border-white/10 bg-white/[0.02]'}">
+                    <div onclick="selectTable(${t.id})" class="cursor-pointer p-3 rounded-xl border transition ${isSelected ? 'border-emerald-400 bg-emerald-500/15' : t.status === 'occupied' ? 'border-amber-500/30 bg-amber-500/5' : 'border-white/10 bg-white/[0.02]'}">
                         <div class="flex justify-between items-center">
-                            <span class="font-extrabold text-sm">${t.name}</span>
+                            <span class="font-extrabold text-xs">${t.name}</span>
                             <span class="w-2 h-2 rounded-full ${t.status === 'occupied' ? 'bg-amber-400' : 'bg-zinc-600'}"></span>
                         </div>
-                        <div class="text-lg font-extrabold mono mt-2 ${sum > 0 ? 'text-white' : 'text-zinc-500'}">${sum.toFixed(2)} ₼</div>
-                        <div class="text-[11px] text-zinc-400 mt-1">${t.paidAmount > 0 ? 'Qismən ödənib: ' + t.paidAmount.toFixed(2) + '₼' : (t.status === 'occupied' ? t.guests + ' Qonaq' : 'Boş masa')}</div>
+                        <div class="text-sm font-extrabold mono mt-1.5 ${sum > 0 ? 'text-white' : 'text-zinc-500'}">${sum.toFixed(2)} ₼</div>
+                        <div class="text-[10px] text-zinc-400 mt-0.5">${t.paidAmount > 0 ? 'Ödənib: ' + t.paidAmount.toFixed(2) + '₼' : (t.status === 'occupied' ? t.guests + ' Qonaq' : 'Boş')}</div>
                     </div>
                 `;
             }).join('');
@@ -394,22 +504,22 @@
             let rawSum = 0;
 
             if (!activeTable.items.length) {
-                list.innerHTML = `<div class="text-zinc-500 text-xs py-4 text-center">Bu masada aktiv sifariş yoxdur.</div>`;
+                list.innerHTML = `<div class="text-zinc-500 text-xs py-3 text-center">Bu masada aktiv sifariş yoxdur.</div>`;
             } else {
                 list.innerHTML = activeTable.items.map(i => {
                     rawSum += i.price * i.qty;
                     return `
                         <div class="flex justify-between items-center p-2 rounded-lg bg-white/[0.03]">
-                            <span class="text-xs">${i.qty}x ${i.name}</span>
-                            <span class="mono text-xs font-bold">${(i.price * i.qty).toFixed(2)} ₼</span>
+                            <span>${i.qty}x ${i.name}</span>
+                            <span class="mono font-bold">${(i.price * i.qty).toFixed(2)} ₼</span>
                         </div>
                     `;
                 }).join('');
                 if (activeTable.paidAmount > 0) {
                     list.innerHTML += `
                         <div class="flex justify-between items-center p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
-                            <span class="text-xs font-bold">Əvvəlcədən ödənilmiş hissə:</span>
-                            <span class="mono text-xs font-bold">-${activeTable.paidAmount.toFixed(2)} ₼</span>
+                            <span class="font-bold">Əvvəl ödənilmiş hissə:</span>
+                            <span class="mono font-bold">-${activeTable.paidAmount.toFixed(2)} ₼</span>
                         </div>
                     `;
                 }
@@ -421,6 +531,7 @@
             currentRemaining = Math.max(0, +(discountedTotal - activeTable.paidAmount).toFixed(2));
 
             document.getElementById('remaining-balance').innerText = currentRemaining.toFixed(2);
+            document.getElementById('calc-bill-total').innerText = currentRemaining.toFixed(2);
             document.getElementById('split-count-label').innerText = split;
             document.getElementById('per-person-total').innerText = (currentRemaining / split).toFixed(2);
 
@@ -429,56 +540,46 @@
 
         function selectTable(id) {
             selectedTableId = id;
-            document.getElementById('pay-cash-input').value = 0;
-            document.getElementById('pay-card-input').value = 0;
-            renderPOS();
-        }
-
-        function fillFullCash() {
-            document.getElementById('pay-cash-input').value = currentRemaining.toFixed(2);
-            document.getElementById('pay-card-input').value = "0.00";
-            recalcPayment();
-        }
-
-        function fillFullCard() {
+            numBuffer = '';
             document.getElementById('pay-cash-input').value = "0.00";
-            document.getElementById('pay-card-input').value = currentRemaining.toFixed(2);
-            recalcPayment();
-        }
-
-        function fillHalfHalf() {
-            const half = +(currentRemaining / 2).toFixed(2);
-            const otherHalf = +(currentRemaining - half).toFixed(2);
-            document.getElementById('pay-cash-input').value = half.toFixed(2);
-            document.getElementById('pay-card-input').value = otherHalf.toFixed(2);
-            recalcPayment();
+            document.getElementById('pay-card-input').value = "0.00";
+            renderPOS();
         }
 
         function recalcPayment() {
             const cash = parseFloat(document.getElementById('pay-cash-input').value) || 0;
             const card = parseFloat(document.getElementById('pay-card-input').value) || 0;
             const paid = +(cash + card).toFixed(2);
-            document.getElementById('payment-status-label').innerText = `Ödənilən cəmi: ${paid.toFixed(2)} ₼`;
+            document.getElementById('payment-status-label').innerText = `${paid.toFixed(2)} ₼`;
 
             const diff = +(paid - currentRemaining).toFixed(2);
+            const titleEl = document.getElementById('change-title-label');
             const label = document.getElementById('change-due-label');
-            if (diff >= 0) {
-                label.innerText = `Müştəriyə qaytarım (sdəça): ${diff.toFixed(2)} ₼`;
-                label.className = "font-bold mono text-emerald-400";
+            if (diff > 0) {
+                titleEl.innerText = "Müştəriyə Qaytarım (Sdəça):";
+                label.innerText = `${diff.toFixed(2)} ₼`;
+                label.className = "mono font-extrabold text-emerald-400";
+            } else if (diff === 0) {
+                titleEl.innerText = "Status:";
+                label.innerText = "Tam Ödənildi (0.00 ₼ qalıq)";
+                label.className = "mono font-extrabold text-emerald-400";
             } else {
-                label.innerText = `Qalan açıq borc: ${Math.abs(diff).toFixed(2)} ₼`;
-                label.className = "font-bold mono text-amber-400";
+                titleEl.innerText = "Hissəvi Ödənişdən Sonra Qalacaq Borc:";
+                label.innerText = `${Math.abs(diff).toFixed(2)} ₼`;
+                label.className = "mono font-extrabold text-amber-400";
             }
         }
 
-        function payOneSplitShare() {
+        function loadOneSplitShare() {
             if (currentRemaining <= 0) { showToast("Masa artıq boşdur!"); return; }
             const split = Math.max(1, parseInt(document.getElementById('split-input').value) || 1);
             const share = +(currentRemaining / split).toFixed(2);
-            document.getElementById('pay-card-input').value = share.toFixed(2);
-            document.getElementById('pay-cash-input').value = "0.00";
+            document.getElementById('auto-balance-toggle').checked = false;
+            document.getElementById('pay-' + activeField + '-input').value = share.toFixed(2);
+            const otherField = activeField === 'cash' ? 'card' : 'cash';
+            document.getElementById('pay-' + otherField + '-input').value = "0.00";
             recalcPayment();
-            showToast(`1 nəfərin payı (${share.toFixed(2)} ₼) yazıldı. Nağd/Kart bölməsini tənzimləyib təsdiqləyin.`);
+            showToast(`1 nəfərin payı (${share.toFixed(2)} ₼) yazıldı. İstəsəniz nağd/kart arasında bölüb təsdiqləyin.`);
         }
 
         function processPayment() {
@@ -490,11 +591,10 @@
             const totalEntered = +(cash + card).toFixed(2);
 
             if (totalEntered <= 0) {
-                showToast("Zəhmət olmasa Nağd və ya Kart məbləğini daxil edin!");
+                showToast("Zəhmət olmasa kalkulyatorla Nağd və ya Kart məbləği yazın!");
                 return;
             }
 
-            // Calculate actual applied amount vs change
             const change = Math.max(0, +(totalEntered - currentRemaining).toFixed(2));
             const netCashApplied = Math.max(0, +(cash - change).toFixed(2));
             const appliedToBill = Math.min(currentRemaining, totalEntered);
@@ -502,7 +602,6 @@
             dailyCash += netCashApplied;
             dailyCard += card;
 
-            // Show receipt with exact split breakdown
             openReceiptModal('paid', {
                 tableName: t.name,
                 paidNow: appliedToBill,
@@ -513,22 +612,22 @@
             });
 
             if (appliedToBill >= currentRemaining - 0.01) {
-                // Full table closed
                 t.items = [];
                 t.status = "free";
                 t.guests = 0;
                 t.paidAmount = 0;
                 showToast(`${t.name} tam bağlandı! (Nağd: ${netCashApplied.toFixed(2)}₼, Kart: ${card.toFixed(2)}₼)`);
             } else {
-                // Partial / Split check closed, remaining stays on table
                 t.paidAmount = +(t.paidAmount + appliedToBill).toFixed(2);
                 const splitEl = document.getElementById('split-input');
                 if (parseInt(splitEl.value) > 1) splitEl.value = parseInt(splitEl.value) - 1;
-                showToast(`Qismən ödəniş (${appliedToBill.toFixed(2)} ₼) qəbul edildi! Qalıq masada saxlanıldı.`);
+                showToast(`Hissəvi ödəniş (${appliedToBill.toFixed(2)} ₼) qəbul edildi! Qalan borc masada saxlanıldı.`);
             }
 
-            document.getElementById('pay-cash-input').value = 0;
-            document.getElementById('pay-card-input').value = 0;
+            numBuffer = '';
+            document.getElementById('pay-cash-input').value = "0.00";
+            document.getElementById('pay-card-input').value = "0.00";
+            document.getElementById('auto-balance-toggle').checked = true;
             renderPOS();
             renderCart();
         }
@@ -552,7 +651,7 @@
                 document.getElementById('receipt-footer').innerHTML = `
                     <div class="flex justify-between text-sm"><span>ÖDƏNİLƏN (AZN):</span><span>${info.paidNow.toFixed(2)} ₼</span></div>
                     <div class="flex justify-between text-xs font-normal"><span>• Nağd ödəniş:</span><span>${info.cashUsed.toFixed(2)} ₼</span></div>
-                    <div class="flex justify-between text-xs font-normal"><span>• Kart / Terminal:</span><span>${info.cardUsed.toFixed(2)} ₼</span></div>
+                    <div class="flex justify-between text-xs font-normal"><span>• Kart / POS:</span><span>${info.cardUsed.toFixed(2)} ₼</span></div>
                     ${info.change > 0 ? `<div class="flex justify-between text-xs"><span>• Qaytarım:</span><span>${info.change.toFixed(2)} ₼</span></div>` : ''}
                     ${info.remainingAfter > 0 ? `<div class="flex justify-between text-xs text-gray-700 border-t border-dashed border-gray-400 pt-1 mt-1"><span>Masada qalan borc:</span><span>${info.remainingAfter.toFixed(2)} ₼</span></div>` : ''}
                     <div class="text-[10px] font-normal text-gray-600 pt-1">Masa: ${info.tableName} | Kassir: Admin</div>
@@ -602,6 +701,7 @@
 
         renderMenu();
         renderCart();
+        renderPOS();
     </script>
 </body>
 </html>
